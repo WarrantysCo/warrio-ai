@@ -17,14 +17,11 @@ function getTextField(formData: FormData, key: string) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-// Saves what the customer said and what Warrio answered, so Amit can read it
-// later next to the lead. Never blocks or breaks the answer.
-async function logChat(
-  chatId: string,
-  customerText: string,
-  result: AgentResponse,
-  invoice: File | null
-) {
+// Saves what the customer said and the bill BEFORE Warrio starts reading it,
+// so that even if the answer never reaches the customer's phone (dropped
+// connection, "Load failed"), Amit can still see the bill on "Customer chats".
+// Never blocks or breaks the answer.
+async function logCustomer(chatId: string, customerText: string, invoice: File | null) {
   if (!chatId) return;
   let text = customerText;
   if (invoice) {
@@ -37,6 +34,11 @@ async function logChat(
     text += `${text ? " " : ""}[uploaded bill: ${invoice.name}${saved ? ` - saved as ${saved}` : ""}]`;
   }
   await saveChatLine({ chat_id: chatId, kind: "customer", text });
+}
+
+// Saves what Warrio answered.
+async function logAnswer(chatId: string, result: AgentResponse) {
+  if (!chatId) return;
   await saveChatLine({ chat_id: chatId, kind: "warrio", text: result.message ?? "" });
   if (result.analysis) {
     const a = result.analysis;
@@ -85,6 +87,7 @@ export async function POST(request: Request) {
       }
 
       const chatId = cleanChatId(getTextField(formData, "chatId"));
+      await logCustomer(chatId, message, invoice);
       const result = await handleCustomerRequest({
         channel: "website",
         message,
@@ -93,7 +96,7 @@ export async function POST(request: Request) {
         invoice: invoice ? await toInvoiceUpload(invoice) : undefined,
       });
 
-      await logChat(chatId, message, result, invoice);
+      await logAnswer(chatId, result);
       return NextResponse.json(result);
     }
 
@@ -107,6 +110,8 @@ export async function POST(request: Request) {
       );
     }
 
+    const chatId = cleanChatId(body?.chatId);
+    await logCustomer(chatId, message, null);
     const result = await handleCustomerRequest({
       channel: "website",
       message,
@@ -114,7 +119,7 @@ export async function POST(request: Request) {
         typeof body?.selectedProduct === "string" ? body.selectedProduct : undefined,
     });
 
-    await logChat(cleanChatId(body?.chatId), message, result, null);
+    await logAnswer(chatId, result);
     return NextResponse.json(result);
   } catch (error) {
     await reportProblem({

@@ -110,7 +110,7 @@ export function createModel(systemInstruction?: string) {
   };
 }
 
-async function uploadPdfForAnalysis(invoice: InvoiceUpload) {
+async function uploadPdfForAnalysis(invoice: InvoiceUpload, deadline?: number) {
   if (!fileManager) {
     throw new Error(AI_NOT_CONFIGURED_MESSAGE);
   }
@@ -122,17 +122,18 @@ async function uploadPdfForAnalysis(invoice: InvoiceUpload) {
     });
   // One more try if the upload itself stalls or the connection drops.
   const uploaded = await upload().catch((error: unknown) => {
-    if (!isRetryableGeminiError(error)) throw error;
+    // A second try is only worth it if there is still time to read the bill.
+    if (!isRetryableGeminiError(error) || (deadline && deadline - Date.now() < 15_000)) throw error;
     console.error(`Gemini PDF upload failed (${describeError(error)}), trying again.`);
     return upload();
   });
 
-  const deadline = Date.now() + FILE_POLL_TIMEOUT_MS;
+  const pollUntil = Math.min(Date.now() + FILE_POLL_TIMEOUT_MS, deadline ?? Infinity);
   let latestFile = uploaded.file;
 
   while (
     latestFile.state === FileState.PROCESSING &&
-    Date.now() < deadline
+    Date.now() < pollUntil
   ) {
     await new Promise((resolve) => setTimeout(resolve, FILE_POLL_INTERVAL_MS));
     latestFile = await fileManager.getFile(latestFile.name);
@@ -159,12 +160,14 @@ async function uploadPdfForAnalysis(invoice: InvoiceUpload) {
   };
 }
 
-// PDFs go through the Gemini file API; images are sent inline.
+// PDFs go through the Gemini file API; images are sent inline. `deadline`
+// (a Date.now() time) stops waiting for a slow PDF in time to still answer.
 export async function prepareInvoicePart(
-  invoice: InvoiceUpload
+  invoice: InvoiceUpload,
+  deadline?: number
 ): Promise<{ part: Part; cleanup?: () => Promise<void> }> {
   if (invoice.mimeType === "application/pdf") {
-    return uploadPdfForAnalysis(invoice);
+    return uploadPdfForAnalysis(invoice, deadline);
   }
 
   return {
