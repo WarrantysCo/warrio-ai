@@ -2,6 +2,9 @@
 
 export const contact = {
   company: "Deetya Warranty Private Limited",
+  // GST registration (confirmed by Amit). Shown in the footer for customer
+  // trust, the way established companies display it.
+  gstin: "09AAJCD3178N1Z0",
   // Registered address as given by Amit (2026-10-21).
   address: [
     "C/O Devender Singh, Thekayali Gali, Nayabans",

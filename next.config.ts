@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: "/product/:path*", destination: "/plans", permanent: true },
       { source: "/products/:path*", destination: "/plans", permanent: true },
       { source: "/products", destination: "/plans", permanent: true },
+      // Intuitive URL some ad links/typos use; send it to the real plans page.
+      { source: "/warranty/plans", destination: "/plans", permanent: false },
       // One address for the site: www goes to the main domain.
       {
         source: "/:path*",

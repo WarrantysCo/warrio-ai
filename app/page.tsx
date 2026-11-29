@@ -653,6 +653,23 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="border-y border-slate-200 bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-6 text-sm font-medium text-slate-700 sm:grid-cols-4">
+          <div className="flex items-center gap-2">
+            <span aria-hidden>🛠️</span> 100% Cashless Repairs
+          </div>
+          <div className="flex items-center gap-2">
+            <span aria-hidden>🏢</span> Registered Indian Company
+          </div>
+          <div className="flex items-center gap-2">
+            <span aria-hidden>🔒</span> Secure Payment by Razorpay
+          </div>
+          <div className="flex items-center gap-2">
+            <span aria-hidden>🤝</span> Claim Support Included
+          </div>
+        </div>
+      </section>
+
       <section id="protect" className="bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-10 max-w-2xl">

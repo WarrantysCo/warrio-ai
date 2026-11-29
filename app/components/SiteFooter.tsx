@@ -41,6 +41,18 @@ const socialIcons: Record<string, (props: SVGProps<SVGSVGElement>) => ReactEleme
   ),
 };
 
+// Each platform's own brand color, so the footer icons look like the real
+// logos rather than a generic grey set (Amit, 2026-11-29: wanted them
+// colorful like other big companies' sites).
+const socialBackgrounds: Record<string, string> = {
+  Facebook: "#1877F2",
+  Instagram: "linear-gradient(45deg, #F58529, #DD2A7B, #8134AF)",
+  YouTube: "#FF0000",
+  Quora: "#B92B27",
+  Reddit: "#FF4500",
+  Trustpilot: "#00B67A",
+};
+
 const columns = [
   {
     title: "Warranty",
@@ -93,6 +105,7 @@ export default function SiteFooter() {
           <div className="mt-4 flex flex-wrap gap-2.5" aria-label="Follow Warrantys.co">
             {contact.socials.map((s) => {
               const Icon = socialIcons[s.label];
+              const background = socialBackgrounds[s.label];
               return (
                 <a
                   key={s.href}
@@ -101,7 +114,8 @@ export default function SiteFooter() {
                   rel="me noopener noreferrer"
                   aria-label={s.label}
                   title={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 text-slate-500 transition hover:border-brand-blue hover:bg-brand-blue hover:text-white"
+                  style={background ? { background } : undefined}
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   {Icon ? <Icon className="h-4 w-4" /> : <span className="text-xs">{s.label}</span>}
                 </a>
@@ -127,11 +141,29 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-slate-200 py-6">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
-          <div>
-            © {new Date().getFullYear()} {contact.brand} · {contact.company}
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-400">
+            <span className="mr-1 font-medium text-slate-500">We accept:</span>
+            {["UPI", "RuPay", "Visa", "Mastercard"].map((method) => (
+              <span
+                key={method}
+                className="rounded border border-slate-200 px-2 py-1"
+              >
+                {method}
+              </span>
+            ))}
+            <span className="rounded border border-slate-200 px-2 py-1 text-brand-blue">
+              Secured by Razorpay
+            </span>
           </div>
-          <div>Powered by Warrio AI</div>
+
+          <div className="mt-4 flex flex-col gap-2 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+            <div>
+              © {new Date().getFullYear()} {contact.brand} · {contact.company}
+              {contact.gstin ? ` · GSTIN: ${contact.gstin}` : ""}
+            </div>
+            <div>Powered by Warrio AI</div>
+          </div>
         </div>
       </div>
     </footer>
