@@ -53,6 +53,16 @@ const socialBackgrounds: Record<string, string> = {
   Trustpilot: "#00B67A",
 };
 
+// Standing rule (Amit, 2026-11-29): every icon/badge on the site uses real
+// brand colors, never plain grey/outline text. Keep this in sync with
+// [[site-visual-rules]] in project memory when adding new badges.
+const paymentBadges = [
+  { label: "UPI", background: "#097939" },
+  { label: "RuPay", background: "#F37021" },
+  { label: "Visa", background: "#1A1F71" },
+  { label: "Mastercard", background: "linear-gradient(90deg, #EB001B, #F79E1B)" },
+];
+
 const columns = [
   {
     title: "Warranty",
@@ -142,17 +152,18 @@ export default function SiteFooter() {
 
       <div className="border-t border-slate-200 py-6">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white">
             <span className="mr-1 font-medium text-slate-500">We accept:</span>
-            {["UPI", "RuPay", "Visa", "Mastercard"].map((method) => (
+            {paymentBadges.map((method) => (
               <span
-                key={method}
-                className="rounded border border-slate-200 px-2 py-1"
+                key={method.label}
+                style={{ background: method.background }}
+                className="rounded px-2 py-1"
               >
-                {method}
+                {method.label}
               </span>
             ))}
-            <span className="rounded border border-slate-200 px-2 py-1 text-brand-blue">
+            <span className="rounded px-2 py-1" style={{ background: "#0C2451" }}>
               Secured by Razorpay
             </span>
           </div>
