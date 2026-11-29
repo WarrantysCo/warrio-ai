@@ -21,5 +21,6 @@ export const contact = {
     { label: "YouTube", href: "https://www.youtube.com/@Warrantysco" },
     { label: "Quora", href: "https://www.quora.com/profile/Amit-Verma-7060" },
     { label: "Reddit", href: "https://www.reddit.com/user/WarrantysCo/" },
+    { label: "Trustpilot", href: "https://www.trustpilot.com/review/warrantys.co" },
   ],
 };
