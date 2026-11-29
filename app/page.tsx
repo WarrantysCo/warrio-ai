@@ -1,7 +1,7 @@
 "use client";
 
 import { CONTACT_CONSENT_TEXT } from "@/app/data/consent";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { trackEvent } from "@/app/lib/analytics";
 
 import GetPlanBox from "./components/GetPlanBox";
@@ -12,6 +12,7 @@ import { contact } from "./data/contact";
 import { priceCategories } from "./data/priceList";
 import { getCategory, lowestPrice } from "./lib/agents/sales/pricing";
 import { reportFromBrowser } from "./lib/monitoring/reportFromBrowser";
+import { shrinkImage } from "./lib/shrinkImage";
 import type { PlanQuote, SalesAnalysis } from "./lib/agents/sales/types";
 
 type JourneyStep =
@@ -88,6 +89,52 @@ const subscribeToHash = (onChange: () => void) => {
 };
 const isAskHash = () => window.location.hash === "#ask";
 
+// The browser stops waiting after this, so a customer is never left on
+// "reviewing..." forever. The server answers within about 40 seconds.
+const BILL_REQUEST_TIMEOUT_MS = 60_000;
+
+// The answer never arrived: the connection dropped ("Load failed" on iPhone,
+// "Failed to fetch" on Android), the wait ran out, or the hosting server sent
+// back an error page instead of Warrio's answer. Worth one automatic retry.
+class NoAnswerError extends Error {}
+
+async function postBill(formData: FormData) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), BILL_REQUEST_TIMEOUT_MS);
+  try {
+    let response: Response;
+    try {
+      response = await fetch("/api/warrio", {
+        method: "POST",
+        body: formData,
+        signal: controller.signal,
+      });
+    } catch (error) {
+      throw new NoAnswerError(
+        controller.signal.aborted
+          ? `no answer within ${BILL_REQUEST_TIMEOUT_MS / 1000}s`
+          : error instanceof Error ? error.message : String(error)
+      );
+    }
+    const result = await response.json().catch(() => {
+      throw new NoAnswerError(`server sent an error page (status ${response.status})`);
+    });
+    return { response, result };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Shown when Warrio could not read the bill, instead of a dead end: the
+// customer can leave their number and the team gets their bill at once.
+type BillHelp = {
+  problem: string;
+  status: "form" | "sending" | "sent" | "failed";
+  error?: string;
+  // Whether the bill itself reached the team along with the number.
+  billSent?: boolean;
+};
+
 const quickQuestions = [
   "📎 Upload Invoice to Get Best Plan Options",
   "🔍 Check What's Covered",
@@ -126,6 +173,15 @@ export default function Home() {
   const [paymentUrl, setPaymentUrl] = useState("");
   const [leadError, setLeadError] = useState("");
   const invoiceAnalysisRequestIdRef = useRef(0);
+  const [billHelp, setBillHelp] = useState<BillHelp | null>(null);
+  // The bill exactly as it was sent, so "Get help" can send it to the team.
+  const lastBillRef = useRef<File | null>(null);
+  const billHelpRef = useRef<HTMLDivElement | null>(null);
+  // Bring the help card into view on a phone, where it can open below the fold.
+  const billHelpShown = billHelp !== null;
+  useEffect(() => {
+    if (billHelpShown) billHelpRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [billHelpShown]);
   // A random id for this visit, so Warrantys.co can keep the whole chat with
   // the lead once the customer gives their name and mobile.
   const chatIdRef = useRef("");
@@ -301,6 +357,8 @@ export default function Home() {
 
     try {
       let response: Response;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let result: any;
       requestId = hasInvoice
         ? ++invoiceAnalysisRequestIdRef.current
         : invoiceAnalysisRequestIdRef.current;
@@ -308,24 +366,61 @@ export default function Home() {
       if (hasInvoice && invoice) {
         setIsAnalyzingInvoice(true);
         setAnswer("");
+        setBillHelp(null);
 
+        const startedAt = Date.now();
+        const bill = await shrinkImage(invoice);
+        lastBillRef.current = bill;
         const formData = new FormData();
         formData.append(
           "message",
           trimmedQuestion ||
             "Please analyze this invoice and recommend the available warranty options."
         );
-        formData.append("invoice", invoice, invoice.name);
+        formData.append("invoice", bill, bill.name);
         formData.append("chatId", getChatId());
 
         if (selectedProduct) {
           formData.append("selectedProduct", selectedProduct);
         }
 
-        response = await fetch("/api/warrio", {
-          method: "POST",
-          body: formData,
-        });
+        let sent: Awaited<ReturnType<typeof postBill>>;
+        try {
+          sent = await postBill(formData);
+        } catch (firstError) {
+          if (!(firstError instanceof NoAnswerError)) throw firstError;
+          // One quiet retry: most dropped connections work the second time.
+          if (requestId === invoiceAnalysisRequestIdRef.current) {
+            setAnswer("The connection dropped for a moment. Trying once more...");
+          }
+          try {
+            sent = await postBill(formData);
+          } catch (secondError) {
+            const reason = secondError instanceof Error ? secondError.message : String(secondError);
+            if (requestId !== invoiceAnalysisRequestIdRef.current) return;
+            reportFromBrowser({
+              kind: "form_failed",
+              message: `Warrio bill upload got no answer after 2 tries: ${reason} (first try: ${firstError.message}; file ${(bill.size / 1024 / 1024).toFixed(1)} MB ${bill.type || "unknown type"}${bill !== invoice ? `, shrunk from ${(invoice.size / 1024 / 1024).toFixed(1)} MB` : ""}; ${Math.round((Date.now() - startedAt) / 1000)}s)`,
+            });
+            setAnswer("");
+            setBillHelp({ problem: `No answer: ${reason}`, status: "form" });
+            return;
+          }
+        }
+
+        if (requestId !== invoiceAnalysisRequestIdRef.current) return;
+        const { response: billResponse, result: billResult } = sent;
+        if (!billResponse.ok || !billResult?.success) {
+          // Our server already reported this one; offer the safety net.
+          setAnswer(typeof billResult?.message === "string" ? billResult.message : "");
+          setBillHelp({
+            problem: `Warrio could not read the bill (${billResponse.status})`,
+            status: "form",
+          });
+          return;
+        }
+        response = billResponse;
+        result = billResult;
       } else {
         response = await fetch("/api/warrio", {
           method: "POST",
@@ -338,27 +433,15 @@ export default function Home() {
             chatId: getChatId(),
           }),
         });
-      }
+        result = await response.json();
 
-      const result = await response.json();
-
-      if (hasInvoice && requestId !== invoiceAnalysisRequestIdRef.current) {
-        return;
-      }
-
-      if (!response.ok || !result?.success) {
-        if (hasInvoice) {
-          setAnswer(
-            result?.message ||
-              "Sorry, Warrio could not read your bill just now. Please upload it once more in a minute, or tap \"Find my price\" at the top of the page and pick \"Pay now, send bill later\"."
-          );
-        } else {
+        if (!response.ok || !result?.success) {
           setAnswer(
             result?.message ||
               "Warrio is temporarily unavailable. Please try again."
           );
+          return;
         }
-        return;
       }
 
       setQuestion("");
@@ -396,7 +479,13 @@ export default function Home() {
         message: `Warrio ${hasInvoice ? "bill upload" : "chat"} got no answer: ${error instanceof Error ? error.message : String(error)}`,
       });
       if (hasInvoice) {
-        setAnswer("Sorry, Warrio could not read your bill just now. Please upload it once more in a minute, or tap \"Find my price\" at the top of the page and pick \"Pay now, send bill later\".");
+        if (requestId === invoiceAnalysisRequestIdRef.current) {
+          setAnswer("");
+          setBillHelp({
+            problem: `Error: ${error instanceof Error ? error.message : String(error)}`,
+            status: "form",
+          });
+        }
       } else {
         setAnswer("Warrio is temporarily unavailable. Please try again.");
       }
@@ -404,6 +493,68 @@ export default function Home() {
       if (hasInvoice && requestId === invoiceAnalysisRequestIdRef.current) {
         setIsAnalyzingInvoice(false);
       }
+    }
+  };
+
+  // The safety net: the customer leaves their number, and the team gets the
+  // bill and an urgent email straight away (see app/api/warrio/help).
+  const sendBillHelp = async () => {
+    if (!billHelp || billHelp.status === "sending") return;
+    const mobile = customerDetails.mobile.trim().replace(/\D/g, "").slice(-10);
+    const email = customerDetails.email.trim();
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      setBillHelp({ ...billHelp, error: "Please enter your 10-digit mobile number." });
+      return;
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setBillHelp({ ...billHelp, error: "Please check your email address, or leave it empty." });
+      return;
+    }
+    setBillHelp({ ...billHelp, status: "sending", error: undefined });
+
+    const send = async (withBill: boolean) => {
+      const formData = new FormData();
+      formData.append("fullName", customerDetails.fullName.trim());
+      formData.append("mobile", mobile);
+      formData.append("email", email);
+      formData.append("problem", billHelp.problem);
+      formData.append("chatId", getChatId());
+      const bill = lastBillRef.current;
+      if (withBill && bill) formData.append("invoice", bill, bill.name);
+      const response = await fetch("/api/warrio/help", { method: "POST", body: formData });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || `status ${response.status}`);
+      }
+    };
+
+    try {
+      let billSent = Boolean(lastBillRef.current);
+      try {
+        await send(true);
+      } catch (error) {
+        // A 400 means the details need fixing; anything else, try once more
+        // without the bill, so at least the number reaches the team.
+        if (error instanceof Error && /mobile|email/i.test(error.message)) throw error;
+        billSent = false;
+        await send(false);
+      }
+      trackEvent("bill_help_requested");
+      setBillHelp({ ...billHelp, status: "sent", error: undefined, billSent });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (/mobile|email/i.test(message)) {
+        setBillHelp({ ...billHelp, status: "form", error: message });
+        return;
+      }
+      // Even if our server cannot be reached, this small report usually gets
+      // through, and it carries the customer's number to Amit's alert email.
+      reportFromBrowser({
+        kind: "form_failed",
+        message: `Customer could not send their number after a failed bill upload (${message}). Contact them: ${customerDetails.fullName.trim() || "no name"}${email ? `, ${email}` : ""}`,
+        mobile,
+      });
+      setBillHelp({ ...billHelp, status: "failed", error: undefined });
     }
   };
 
@@ -417,6 +568,7 @@ export default function Home() {
     setInvoiceAnalysis(null);
     setFormErrors([]);
     setLeadError("");
+    setBillHelp(null);
     void submitQuestion(file);
   };
 
@@ -949,7 +1101,96 @@ export default function Home() {
 
             {journeyStep === "chat" && isAnalyzingInvoice ? (
               <div className="mt-4 rounded-2xl border border-blue-500/20 bg-blue-500/10 p-4 text-sm leading-6 text-blue-900">
-                Warrio is reviewing your invoice...
+                {answer || "Warrio is reviewing your invoice... this can take up to a minute."}
+              </div>
+            ) : journeyStep === "chat" && billHelp ? (
+              <div ref={billHelpRef} className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-slate-800">
+                {billHelp.status === "sent" ? (
+                  <>
+                    <div className="font-semibold text-emerald-800">
+                      ✅ Thank you{customerDetails.fullName.trim() ? `, ${customerDetails.fullName.trim().split(/\s+/)[0]}` : ""}! We have your details{billHelp.billSent ? " and your bill" : ""}.
+                    </div>
+                    <p className="mt-1">
+                      Our team will message you on {customerDetails.mobile.trim().replace(/\D/g, "").slice(-10)} shortly with your exact plan price.
+                      {customerDetails.email.trim() ? " We will also email you." : ""}
+                    </p>
+                    <p className="mt-2 text-xs text-slate-600">
+                      Want to try yourself meanwhile?{" "}
+                      <button type="button" onClick={() => document.getElementById("invoice-upload")?.click()} className="font-semibold text-brand-blue">
+                        Upload the bill again
+                      </button>
+                    </p>
+                  </>
+                ) : billHelp.status === "failed" ? (
+                  <>
+                    <div className="font-semibold text-slate-900">Sorry, our website is having trouble right now.</div>
+                    <p className="mt-1">
+                      We have noted your number and our team will contact you. You can also email your bill to{" "}
+                      <a href={`mailto:${contact.email}?subject=${encodeURIComponent("My bill for a warranty price")}`} className="font-semibold text-brand-blue">
+                        {contact.email}
+                      </a>
+                      .
+                    </p>
+                    <button type="button" onClick={() => document.getElementById("invoice-upload")?.click()} className="mt-3 w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-700">
+                      Try uploading again
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="font-semibold text-slate-900">
+                      Sorry, Warrio could not read your bill just now.
+                    </div>
+                    <p className="mt-1">
+                      No problem: leave your mobile number and our team will message you shortly with your exact plan price. Your bill is sent along with it.
+                    </p>
+                    <div className="mt-3 space-y-2">
+                      <input
+                        value={customerDetails.fullName}
+                        onChange={(event) => updateCustomerDetail("fullName", event.target.value)}
+                        placeholder="Your name"
+                        autoComplete="name"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none focus:border-blue-500"
+                      />
+                      <input
+                        value={customerDetails.mobile}
+                        onChange={(event) => updateCustomerDetail("mobile", event.target.value)}
+                        placeholder="10-digit mobile number (WhatsApp)"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none focus:border-blue-500"
+                      />
+                      <input
+                        value={customerDetails.email}
+                        onChange={(event) => updateCustomerDetail("email", event.target.value)}
+                        placeholder="Email (optional, to get your price by email)"
+                        inputMode="email"
+                        autoComplete="email"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none focus:border-blue-500"
+                      />
+                    </div>
+                    {billHelp.error && (
+                      <div className="mt-2 text-sm text-red-700">{billHelp.error}</div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void sendBillHelp()}
+                      disabled={billHelp.status === "sending"}
+                      className="mt-3 w-full rounded-xl bg-brand-blue py-3 font-semibold text-white transition hover:bg-brand-blue-dark disabled:opacity-60"
+                    >
+                      {billHelp.status === "sending" ? "Sending..." : "Get my price from the team"}
+                    </button>
+                    <p className="mt-2 text-xs text-slate-600">
+                      We only use your number to reply about this request.
+                    </p>
+                    <p className="mt-2 text-xs text-slate-600">
+                      Or{" "}
+                      <button type="button" onClick={() => document.getElementById("invoice-upload")?.click()} className="font-semibold text-brand-blue">
+                        try uploading again
+                      </button>
+                      , or tap &quot;Find my price&quot; at the top of the page and pick &quot;Pay now, send bill later&quot;.
+                    </p>
+                  </>
+                )}
               </div>
             ) : journeyStep === "chat" && answer ? (
               <div className="mt-4 max-h-56 overflow-y-auto rounded-2xl bg-slate-100 p-4 text-sm leading-6 text-slate-800 whitespace-pre-wrap select-text">

@@ -122,6 +122,17 @@ function fallbackReply(
   return `${greeting}\nI can see your ${device || getCategory(invoice.product_category)?.name}${invoice.price_inr ? ` bought for Rs ${invoice.price_inr.toLocaleString("en-IN")}` : ""}.\nI recommend the ${decision.recommended_plan} for Rs ${decision.plan_price_inr?.toLocaleString("en-IN")}.\nIt covers repairs of manufacturing and electrical faults after the brand warranty ends.\nWhenever you feel ready, our team can share a secure payment link. If you have any question, I am happy to help.`;
 }
 
+// The whole bill reading must finish well before the hosting proxy gives up
+// on the request. When it did not (Gemini slow, 45s + 15s allowed), the proxy
+// dropped the connection and the customer's phone showed "Load failed" with no
+// answer at all (2026-11-29). The browser waits for this, so keep it short.
+export const WEBSITE_BILL_BUDGET_MS = 40_000;
+// Time kept back for the reply step and sending the answer.
+const REPLY_RESERVE_MS = 5_000;
+// Not worth asking the AI to write the reply with less time than this left;
+// the ready-made reply is used instead.
+const MIN_REPLY_MS = 6_000;
+
 const NOT_INVOICE_REPLY =
   "Hi! I could not read the device details from this file. Please upload a clear photo or PDF of the full purchase invoice, and I will suggest the right plan for you.";
 
@@ -130,6 +141,8 @@ export async function analyzeInvoice(input: {
   customerName?: string;
   invoice: InvoiceUpload;
   now?: Date;
+  // How long the whole reading may take. Background re-reads can wait longer.
+  budgetMs?: number;
 }): Promise<AgentResponse> {
   const model = createModel();
 
@@ -138,10 +151,11 @@ export async function analyzeInvoice(input: {
   }
 
   const now = input.now ?? new Date();
+  const deadline = Date.now() + (input.budgetMs ?? WEBSITE_BILL_BUDGET_MS);
   let cleanup: undefined | (() => Promise<void>);
 
   try {
-    const invoicePart = await prepareInvoicePart(input.invoice);
+    const invoicePart = await prepareInvoicePart(input.invoice, deadline - REPLY_RESERVE_MS);
     cleanup = invoicePart.cleanup;
 
     const extracted = await model.generateContent({
@@ -166,7 +180,8 @@ export async function analyzeInvoice(input: {
         responseSchema: extractionSchema,
         maxOutputTokens: 1024,
       },
-    });
+    },
+    { totalBudgetMs: Math.max(deadline - REPLY_RESERVE_MS - Date.now(), 5_000) });
 
     const extraction = parseExtraction(extracted.response.text());
     const decision = decideSale(extraction.invoice, now);
@@ -175,10 +190,12 @@ export async function analyzeInvoice(input: {
 
     let reply = NOT_INVOICE_REPLY;
 
+    const replyTimeLeft = deadline - Date.now() - 1_000;
+
     if (extraction.isInvoice) {
       reply = fallbackReply(extraction.invoice, decision, input.customerName);
 
-      try {
+      if (replyTimeLeft >= MIN_REPLY_MS) try {
         const written = await model.generateContent({
           contents: [
             {
@@ -201,7 +218,7 @@ export async function analyzeInvoice(input: {
           generationConfig: { temperature: 0.3, maxOutputTokens: 512 },
         },
         // A ready-made reply exists if this is slow, so don't keep the customer waiting.
-        { totalBudgetMs: 15_000 });
+        { totalBudgetMs: Math.min(15_000, replyTimeLeft) });
         reply = written.response.text().trim() || reply;
       } catch (error) {
         console.error("Sales reply error:", getErrorMessage(error));

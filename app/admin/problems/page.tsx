@@ -156,6 +156,21 @@ export default async function ProblemsPage({
                   {problem.mobile ? ` · Mobile ${problem.mobile}` : ""}
                   {problem.source === "browser" ? " · seen on customer's phone/computer" : ""}
                 </div>
+                {problem.kind === "customer_waiting" && problem.mobile && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <a href={`https://wa.me/91${problem.mobile}`} target="_blank" rel="noreferrer" className="rounded-lg bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
+                      WhatsApp {problem.mobile}
+                    </a>
+                    <a href={`tel:+91${problem.mobile}`} className="rounded-lg border border-slate-300 px-3 py-1 text-xs font-semibold">
+                      Call
+                    </a>
+                    {problem.lead_reference && (
+                      <a href={`/admin/chats#${problem.lead_reference}`} className="rounded-lg border border-slate-300 px-3 py-1 text-xs font-semibold">
+                        See chat and bill
+                      </a>
+                    )}
+                  </div>
+                )}
               </li>
             ))}
           </ul>

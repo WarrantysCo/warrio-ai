@@ -21,7 +21,8 @@ export type ProblemKind =
   | "saving_failed"
   | "certificate_email"
   | "warrio_ai"
-  | "hubspot";
+  | "hubspot"
+  | "customer_waiting";
 
 export type ProblemRecord = {
   date: string;
@@ -46,6 +47,7 @@ export const PROBLEM_LABELS: Record<ProblemKind, string> = {
   certificate_email: "Certificate email failed",
   warrio_ai: "Warrio AI could not answer or read the bill",
   hubspot: "Could not save to HubSpot",
+  customer_waiting: "Customer left their number after an error: contact them now",
 };
 
 // One email per kind of problem per half hour, so a breakdown hitting 1000
@@ -58,7 +60,7 @@ function problemsFile() {
   return path.join(/*turbopackIgnore: true*/ path.dirname(leadsFile()), "problems.jsonl");
 }
 
-function alertEmailTo() {
+export function alertEmailTo() {
   return process.env.ALERT_EMAIL || "business@warrantys.co";
 }
 
@@ -68,7 +70,11 @@ function clip(value: string | undefined, max: number) {
 
 // Never throws: reporting a problem must not cause a second one.
 export async function reportProblem(
-  problem: Omit<ProblemRecord, "date" | "source"> & { source?: ProblemRecord["source"] }
+  problem: Omit<ProblemRecord, "date" | "source"> & {
+    source?: ProblemRecord["source"];
+    // For callers that send their own, fuller alert email.
+    skipAlert?: boolean;
+  }
 ) {
   const record: ProblemRecord = {
     date: new Date().toISOString(),
@@ -89,7 +95,7 @@ export async function reportProblem(
   }
 
   // Not awaited: the customer's request should not wait for Gmail.
-  void alert(record);
+  if (!problem.skipAlert) void alert(record);
 }
 
 async function alert(record: ProblemRecord) {
