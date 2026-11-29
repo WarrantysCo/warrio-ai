@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { priceCategories } from "@/app/data/priceList";
 import { salesRules } from "@/app/data/salesRules";
@@ -8,6 +8,8 @@ import { quotePlans } from "@/app/lib/agents/sales/pricing";
 import type { PlanQuote } from "@/app/lib/agents/sales/types";
 
 type Tab = "upload" | "price";
+
+export const FIND_PRICE_EVENT = "warrio:find-price";
 
 // The home page's two quick ways in: upload a bill for Warrio to read, or
 // look up the price yourself. After picking a plan the customer can upload
@@ -26,6 +28,18 @@ export default function GetPlanBox({
   const [priceText, setPriceText] = useState("");
   const [chosenQuoteId, setChosenQuoteId] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  // Warrio's chat sends customers here when it cannot read their bill, so
+  // they can still pick their plan by price (see FIND_PRICE_EVENT).
+  useEffect(() => {
+    const openPriceTab = () => {
+      setTab("price");
+      boxRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    window.addEventListener(FIND_PRICE_EVENT, openPriceTab);
+    return () => window.removeEventListener(FIND_PRICE_EVENT, openPriceTab);
+  }, []);
 
   const priceInr = Number(priceText.replace(/[^\d]/g, ""));
   const category = priceCategories.find((entry) => entry.id === categoryId);
@@ -38,7 +52,7 @@ export default function GetPlanBox({
     }`;
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-200">
+    <div ref={boxRef} className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-200">
       <div className="text-lg font-black">Get your plan in 1 minute</div>
 
       <div className="mt-4 flex gap-1 rounded-2xl bg-slate-100 p-1">

@@ -4,7 +4,7 @@ import { CONTACT_CONSENT_TEXT } from "@/app/data/consent";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { trackEvent } from "@/app/lib/analytics";
 
-import GetPlanBox from "./components/GetPlanBox";
+import GetPlanBox, { FIND_PRICE_EVENT } from "./components/GetPlanBox";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 
@@ -556,6 +556,13 @@ export default function Home() {
       });
       setBillHelp({ ...billHelp, status: "failed", error: undefined });
     }
+  };
+
+  // Closes the chat and opens "Find my price" in the plan box at the top.
+  const findPlanManually = () => {
+    setChatOpen(false);
+    setAskLinkDismissed(true);
+    window.setTimeout(() => window.dispatchEvent(new Event(FIND_PRICE_EVENT)), 50);
   };
 
   // Picking an invoice anywhere on the page opens Warrio and starts the review.
@@ -1111,15 +1118,16 @@ export default function Home() {
                       ✅ Thank you{customerDetails.fullName.trim() ? `, ${customerDetails.fullName.trim().split(/\s+/)[0]}` : ""}! We have your details{billHelp.billSent ? " and your bill" : ""}.
                     </div>
                     <p className="mt-1">
-                      Our team will message you on {customerDetails.mobile.trim().replace(/\D/g, "").slice(-10)} shortly with your exact plan price.
+                      We are fixing a technical issue with bill reading. We will get back to you soon on {customerDetails.mobile.trim().replace(/\D/g, "").slice(-10)} with your exact plan price.
                       {customerDetails.email.trim() ? " We will also email you." : ""}
                     </p>
-                    <p className="mt-2 text-xs text-slate-600">
-                      Want to try yourself meanwhile?{" "}
-                      <button type="button" onClick={() => document.getElementById("invoice-upload")?.click()} className="font-semibold text-brand-blue">
-                        Upload the bill again
-                      </button>
-                    </p>
+                    <button
+                      type="button"
+                      onClick={findPlanManually}
+                      className="mt-3 w-full rounded-xl border-2 border-brand-blue bg-white py-2.5 text-sm font-semibold text-brand-blue"
+                    >
+                      🔍 Don&apos;t want to wait? Find your plan yourself
+                    </button>
                   </>
                 ) : billHelp.status === "failed" ? (
                   <>
@@ -1138,11 +1146,18 @@ export default function Home() {
                 ) : (
                   <>
                     <div className="font-semibold text-slate-900">
-                      Sorry, Warrio could not read your bill just now.
+                      Sorry, we have a technical issue reading bills right now.
                     </div>
                     <p className="mt-1">
-                      No problem: leave your mobile number and our team will message you shortly with your exact plan price. Your bill is sent along with it.
+                      Leave your mobile number and we will get back to you soon with your exact plan price. Your bill is sent to our team along with it.
                     </p>
+                    <button
+                      type="button"
+                      onClick={findPlanManually}
+                      className="mt-3 w-full rounded-xl border-2 border-brand-blue bg-white py-2.5 text-sm font-semibold text-brand-blue"
+                    >
+                      🔍 Or find your plan yourself now
+                    </button>
                     <div className="mt-3 space-y-2">
                       <input
                         value={customerDetails.fullName}
@@ -1185,9 +1200,9 @@ export default function Home() {
                     <p className="mt-2 text-xs text-slate-600">
                       Or{" "}
                       <button type="button" onClick={() => document.getElementById("invoice-upload")?.click()} className="font-semibold text-brand-blue">
-                        try uploading again
+                        try uploading the bill again
                       </button>
-                      , or tap &quot;Find my price&quot; at the top of the page and pick &quot;Pay now, send bill later&quot;.
+                      .
                     </p>
                   </>
                 )}
