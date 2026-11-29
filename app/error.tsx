@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
-import { isChunkLoadError, reloadForChunkError } from "@/app/lib/monitoring/chunkReload";
+import { describeChunkError, isChunkLoadError, reloadForChunkError } from "@/app/lib/monitoring/chunkReload";
 import { reportFromBrowser } from "@/app/lib/monitoring/reportFromBrowser";
 
 // Shown instead of a blank screen when a page breaks. The problem is reported
@@ -21,9 +21,10 @@ export default function PageError({
     // just works, so do that instead of showing an error screen.
     if (isChunkLoadError(error) && reloadForChunkError()) return;
 
+    const message = error.digest ? `${error.message} (server code ${error.digest})` : error.message;
     reportFromBrowser({
       kind: "page_crash",
-      message: error.digest ? `${error.message} (server code ${error.digest})` : error.message,
+      message: isChunkLoadError(error) ? describeChunkError(message) : message,
     });
   }, [error]);
 

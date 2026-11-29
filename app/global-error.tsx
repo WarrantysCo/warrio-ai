@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { isChunkLoadError, reloadForChunkError } from "@/app/lib/monitoring/chunkReload";
+import { describeChunkError, isChunkLoadError, reloadForChunkError } from "@/app/lib/monitoring/chunkReload";
 import { reportFromBrowser } from "@/app/lib/monitoring/reportFromBrowser";
 
 // Last resort when even the site's frame fails to load. It cannot use the
@@ -20,9 +20,10 @@ export default function GlobalError({
     // just works, so do that instead of showing an error screen.
     if (isChunkLoadError(error) && reloadForChunkError()) return;
 
+    const message = error.digest ? `${error.message} (server code ${error.digest})` : error.message;
     reportFromBrowser({
       kind: "page_crash",
-      message: error.digest ? `${error.message} (server code ${error.digest})` : error.message,
+      message: isChunkLoadError(error) ? describeChunkError(message) : message,
     });
   }, [error]);
 
