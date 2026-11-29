@@ -350,7 +350,7 @@ export default function Home() {
         if (hasInvoice) {
           setAnswer(
             result?.message ||
-              "Warrio couldn't review that invoice right now. Please try again."
+              "Sorry, Warrio could not read your bill just now. Please upload it once more in a minute, or tap \"Find my price\" at the top of the page and pick \"Pay now, send bill later\"."
           );
         } else {
           setAnswer(
@@ -396,7 +396,7 @@ export default function Home() {
         message: `Warrio ${hasInvoice ? "bill upload" : "chat"} got no answer: ${error instanceof Error ? error.message : String(error)}`,
       });
       if (hasInvoice) {
-        setAnswer("Warrio couldn't review that invoice right now. Please try again.");
+        setAnswer("Sorry, Warrio could not read your bill just now. Please upload it once more in a minute, or tap \"Find my price\" at the top of the page and pick \"Pay now, send bill later\".");
       } else {
         setAnswer("Warrio is temporarily unavailable. Please try again.");
       }

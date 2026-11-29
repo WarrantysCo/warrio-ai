@@ -5,6 +5,7 @@ import { SchemaType, type ObjectSchema } from "@google/generative-ai/server";
 import {
   AI_NOT_CONFIGURED_MESSAGE,
   AI_UNAVAILABLE_MESSAGE,
+  BILL_READ_FAILED_MESSAGE,
   createModel,
   getErrorMessage,
   prepareInvoicePart,
@@ -198,7 +199,9 @@ export async function analyzeInvoice(input: {
             },
           ],
           generationConfig: { temperature: 0.3, maxOutputTokens: 512 },
-        });
+        },
+        // A ready-made reply exists if this is slow, so don't keep the customer waiting.
+        { totalBudgetMs: 15_000 });
         reply = written.response.text().trim() || reply;
       } catch (error) {
         console.error("Sales reply error:", getErrorMessage(error));
@@ -230,7 +233,7 @@ export async function analyzeInvoice(input: {
       where: "Warrio bill reading",
       message: `Could not read a customer's bill: ${getErrorMessage(error)}`,
     });
-    return { success: false, agent: "sales", message: AI_UNAVAILABLE_MESSAGE };
+    return { success: false, agent: "sales", message: BILL_READ_FAILED_MESSAGE };
   } finally {
     if (cleanup) await cleanup();
   }

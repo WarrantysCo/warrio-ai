@@ -2,6 +2,7 @@ import "server-only";
 
 import {
   GoogleGenerativeAI,
+  GoogleGenerativeAIAbortError,
   GoogleGenerativeAIFetchError,
   type GenerateContentRequest,
 } from "@google/generative-ai";
@@ -15,20 +16,28 @@ import type { InvoiceUpload } from "../invoiceFile";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
-// Without this, a stalled Gemini call hangs until the hosting proxy itself
-// times out and returns its own HTML error page, which breaks the customer's
-// JSON parsing instead of showing our friendly "try again" message.
+// Without a time limit, a stalled Gemini call hangs until the hosting proxy
+// itself times out and returns its own HTML error page, which breaks the
+// customer's JSON parsing instead of showing our friendly message. Each try
+// gets its own limit, and all tries together stay inside one overall budget.
 const MODEL_REQUEST_TIMEOUT_MS = 20_000;
+const DEFAULT_TOTAL_BUDGET_MS = 45_000;
+// Not worth starting another model with less time than this left.
+const MIN_ATTEMPT_MS = 5_000;
 
 const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 const fileManager = apiKey
   ? new GoogleAIFileManager(apiKey, { timeout: MODEL_REQUEST_TIMEOUT_MS })
   : null;
 
-// Tried in order. Google often answers 503 "high demand" for a few seconds,
-// so a busy model hands the request to the next one instead of failing.
+// Tried in order. Google often answers 503 "high demand", or simply stalls,
+// for a few seconds, so a busy or slow model hands the request to the next
+// one instead of failing the customer.
 const MODEL_NAMES = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"];
-const RETRY_STATUSES = new Set([429, 500, 503]);
+// These mean the request itself or our API key is wrong, so another model
+// would fail the same way. Everything else (timeouts, network blips, 404 for
+// a retired model, 429, 5xx) is worth one more try on the next model.
+const NO_RETRY_STATUSES = new Set([400, 401, 403]);
 const FILE_POLL_INTERVAL_MS = 1_000;
 const FILE_POLL_TIMEOUT_MS = 15_000;
 
@@ -36,9 +45,30 @@ export const AI_NOT_CONFIGURED_MESSAGE =
   "Warrio AI is being connected. The AI provider is not configured yet.";
 export const AI_UNAVAILABLE_MESSAGE =
   "Warrio is temporarily unavailable. Please try again.";
+// Shown when every model failed to read a bill. Never a dead end: the customer
+// can retry, or pick their plan by price and send the bill later.
+export const BILL_READ_FAILED_MESSAGE =
+  "Sorry, Warrio could not read your bill just now. Please upload it once more in a minute. You can also tap \"Find my price\" at the top of the page, choose your plan and pick \"Pay now, send bill later\".";
 
 export function getErrorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error);
+}
+
+export function isRetryableGeminiError(error: unknown) {
+  if (error instanceof GoogleGenerativeAIFetchError && error.status !== undefined) {
+    return !NO_RETRY_STATUSES.has(error.status);
+  }
+  // Timeouts (GoogleGenerativeAIAbortError), dropped connections and other
+  // network failures have no HTTP status.
+  return true;
+}
+
+function describeError(error: unknown) {
+  if (error instanceof GoogleGenerativeAIAbortError) return "timed out";
+  if (error instanceof GoogleGenerativeAIFetchError && error.status !== undefined) {
+    return String(error.status);
+  }
+  return getErrorMessage(error);
 }
 
 export function createModel(systemInstruction?: string) {
@@ -46,25 +76,36 @@ export function createModel(systemInstruction?: string) {
   if (!client) return null;
 
   return {
-    async generateContent(request: GenerateContentRequest) {
+    async generateContent(
+      request: GenerateContentRequest,
+      options: { totalBudgetMs?: number } = {}
+    ) {
+      const deadline = Date.now() + (options.totalBudgetMs ?? DEFAULT_TOTAL_BUDGET_MS);
+      const failures: string[] = [];
       let lastError: unknown;
+
       for (const model of MODEL_NAMES) {
+        const remaining = deadline - Date.now();
+        if (failures.length > 0 && remaining < MIN_ATTEMPT_MS) break;
+
         try {
           return await client
             .getGenerativeModel(
               { model, systemInstruction },
-              { timeout: MODEL_REQUEST_TIMEOUT_MS }
+              { timeout: Math.min(MODEL_REQUEST_TIMEOUT_MS, Math.max(remaining, MIN_ATTEMPT_MS)) }
             )
             .generateContent(request);
         } catch (error) {
           lastError = error;
-          const status =
-            error instanceof GoogleGenerativeAIFetchError ? error.status : undefined;
-          if (status === undefined || !RETRY_STATUSES.has(status)) throw error;
-          console.error(`Gemini ${model} busy (${status}), trying the next model.`);
+          failures.push(`${model}: ${describeError(error)}`);
+          if (!isRetryableGeminiError(error)) throw error;
+          console.error(`Gemini ${model} failed (${describeError(error)}), trying the next model.`);
         }
       }
-      throw lastError;
+
+      // Say which models were tried, so the problem alert shows the full story.
+      const message = `All Gemini models failed (${failures.join("; ")}). Last error: ${getErrorMessage(lastError)}`;
+      throw new Error(message, { cause: lastError });
     },
   };
 }
@@ -74,9 +115,16 @@ async function uploadPdfForAnalysis(invoice: InvoiceUpload) {
     throw new Error(AI_NOT_CONFIGURED_MESSAGE);
   }
 
-  const uploaded = await fileManager.uploadFile(invoice.buffer, {
-    mimeType: invoice.mimeType,
-    displayName: invoice.fileName,
+  const upload = () =>
+    fileManager.uploadFile(invoice.buffer, {
+      mimeType: invoice.mimeType,
+      displayName: invoice.fileName,
+    });
+  // One more try if the upload itself stalls or the connection drops.
+  const uploaded = await upload().catch((error: unknown) => {
+    if (!isRetryableGeminiError(error)) throw error;
+    console.error(`Gemini PDF upload failed (${describeError(error)}), trying again.`);
+    return upload();
   });
 
   const deadline = Date.now() + FILE_POLL_TIMEOUT_MS;
