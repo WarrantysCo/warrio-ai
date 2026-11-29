@@ -3,6 +3,7 @@ import "./globals.css";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import GoogleCustomerReviewsBadge from "./components/GoogleCustomerReviewsBadge";
 import PartnerTracker from "./components/PartnerTracker";
+import AiReferralTracker from "./components/AiReferralTracker";
 import { contact } from "./data/contact";
 
 const organizationJsonLd = {
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <GoogleAnalytics />
         <PartnerTracker />
+        <AiReferralTracker />
         <GoogleCustomerReviewsBadge />
       </body>
     </html>
