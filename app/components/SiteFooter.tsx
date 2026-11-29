@@ -57,11 +57,15 @@ const socialBackgrounds: Record<string, string> = {
 // brand colors, never plain grey/outline text. Keep this in sync with
 // [[site-visual-rules]] in project memory when adding new badges.
 const paymentBadges = [
-  { label: "UPI", background: "#097939" },
+  // UPI's own mark is two-tone orange + green (NPCI brand colors).
+  { label: "UPI", background: "linear-gradient(90deg, #F37021 50%, #097939 50%)" },
   { label: "RuPay", background: "#F37021" },
   { label: "Visa", background: "#1A1F71" },
   { label: "Mastercard", background: "linear-gradient(90deg, #EB001B, #F79E1B)" },
 ];
+
+// Razorpay's own navy + blue, used for the "Secured by Razorpay" badge.
+const razorpayBackground = "linear-gradient(90deg, #072654, #3395FF)";
 
 const columns = [
   {
@@ -163,7 +167,7 @@ export default function SiteFooter() {
                 {method.label}
               </span>
             ))}
-            <span className="rounded px-2 py-1" style={{ background: "#0C2451" }}>
+            <span className="rounded px-2 py-1" style={{ background: razorpayBackground }}>
               Secured by Razorpay
             </span>
           </div>
