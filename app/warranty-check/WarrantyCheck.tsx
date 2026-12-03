@@ -195,6 +195,7 @@ export default function WarrantyCheck({ categories }: { categories: Category[] }
       const response = await fetch("/api/leads", { method: "POST", body });
       const data = await response.json().catch(() => ({}));
       if (data?.success && data.paymentUrl) {
+        trackEvent("begin_checkout", { value: plan.price_inr, currency: "INR" });
         window.location.assign(data.paymentUrl);
         return;
       }
