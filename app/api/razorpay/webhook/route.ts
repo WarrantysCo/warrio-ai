@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { NextResponse } from "next/server";
 
+import { sendServerEvent } from "@/app/lib/integrations/ga4";
 import { readLeads } from "@/app/lib/integrations/leadStore";
 import { reportProblem } from "@/app/lib/monitoring/problems";
 import { readWarrantyStatus, saveWarrantyRecord } from "@/app/lib/warranty/store";
@@ -66,6 +67,23 @@ export async function POST(request: Request) {
         });
         // A 500 makes Razorpay try again later.
         if (!saved) return NextResponse.json({ ok: false }, { status: 500 });
+
+        // Tell GA4 a sale completed, so revenue shows up (the payment happens
+        // on Razorpay, so the browser tag never sees it). Razorpay sends the
+        // amount in paise; fall back to the lead's plan price if it is missing.
+        const paise = Number(payment.amount);
+        let value = Number.isFinite(paise) && paise > 0 ? paise / 100 : 0;
+        if (!value) {
+          const lead = (await readLeads()).findLast(
+            (entry) => entry.lead_reference === leadReference
+          );
+          value = lead?.plan_price_inr ?? 0;
+        }
+        await sendServerEvent(
+          "purchase",
+          { currency: "INR", value, transaction_id: paymentId },
+          leadReference
+        );
       }
     }
   }
