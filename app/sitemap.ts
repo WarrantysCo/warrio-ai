@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { bandDevices, bandPages, bandPath } from "@/app/data/bandPages";
 import { guides } from "@/app/data/guides";
 
 const SITE = (process.env.SITE_URL || "https://warrantys.co").replace(/\/+$/, "");
@@ -30,6 +31,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...guides.map((guide) => ({
       url: `${SITE}/guides/${guide.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...Object.keys(bandDevices).map((device) => ({
+      url: `${SITE}/extended-warranty/${device}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...bandPages.map((page) => ({
+      url: `${SITE}${bandPath(page)}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
