@@ -1,12 +1,15 @@
 "use client";
 
 import { CONTACT_CONSENT_TEXT } from "@/app/data/consent";
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { trackEvent } from "@/app/lib/analytics";
 
 import GetPlanBox, { FIND_PRICE_EVENT } from "./components/GetPlanBox";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
+import PriceCompare from "./components/PriceCompare";
+import TrustSection from "./components/TrustSection";
 
 import { contact } from "./data/contact";
 import { priceCategories } from "./data/priceList";
@@ -590,20 +593,20 @@ export default function Home() {
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-green bg-brand-green/15 px-4 py-2 text-sm font-semibold text-brand-green-dark shadow-sm">
               <span className="h-2 w-2 rounded-full bg-brand-green-dark" />
-              AI-powered warranty assistance
+              Extended warranty for TVs, fridges, ACs &amp; more
             </div>
 
-            <h1 className="font-display max-w-3xl text-5xl font-extrabold leading-tight tracking-tight md:text-6xl">
-              Protect what you own.
+            <h1 className="font-display max-w-3xl text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
+              Bought a TV or fridge in the last 9 months, anywhere?
               <span className="block text-brand-blue">
-                Let Warrio handle the rest.
+                Protect it for less.
               </span>
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-700">
-              Get help understanding your warranty, protect eligible products,
-              register your purchase and get claim assistance - all from one
-              intelligent warranty platform.
+              Extended warranty for devices bought from any shop or website in
+              India. Cashless repairs after your brand warranty ends, for less
+              than the big stores charge.
             </p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
@@ -625,9 +628,16 @@ export default function Home() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-5 text-sm text-slate-600">
-              <span>✓ Warranty assistance</span>
-              <span>✓ Product registration</span>
+              <span>✓ Bought anywhere in India</span>
+              <span>✓ Cashless repairs</span>
               <span>✓ Claim support</span>
+            </div>
+
+            <div className="mt-8 max-w-md">
+              <PriceCompare categoryId="tv" compact />
+              <Link href="/plans" className="mt-2 inline-block text-sm font-semibold text-brand-blue hover:text-brand-blue-dark">
+                Compare prices for ACs, fridges and washing machines →
+              </Link>
             </div>
           </div>
 
@@ -669,6 +679,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <TrustSection />
 
       <section id="protect" className="bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-6">

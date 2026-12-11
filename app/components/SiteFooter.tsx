@@ -106,7 +106,7 @@ export default function SiteFooter() {
             appliances. 100% cashless repairs.
           </p>
           <address className="mt-4 text-xs not-italic leading-5 text-slate-500">
-            {contact.address.join(", ")}
+            {contact.footerAddress}
           </address>
           <div className="mt-4 space-y-1 text-sm text-slate-700">
             <a href={`mailto:${contact.email}`} className="block hover:text-brand-blue">
@@ -117,7 +117,7 @@ export default function SiteFooter() {
             </a>
           </div>
           <div className="mt-4 flex flex-wrap gap-2.5" aria-label="Follow Warrantys.co">
-            {contact.socials.map((s) => {
+            {contact.socials.filter((s) => !("hideInFooter" in s && s.hideInFooter)).map((s) => {
               const Icon = socialIcons[s.label];
               const background = socialBackgrounds[s.label];
               return (

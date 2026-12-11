@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import PriceCompare from "@/app/components/PriceCompare";
+import { CONTACT_CONSENT_TEXT } from "@/app/data/consent";
+import { comparisonFor } from "@/app/data/priceComparison";
 import { priceCategories } from "@/app/data/priceList";
+import { trackEvent } from "@/app/lib/analytics";
 import { salesRules } from "@/app/data/salesRules";
 import { quotePlans } from "@/app/lib/agents/sales/pricing";
 import type { PlanQuote } from "@/app/lib/agents/sales/types";
@@ -27,6 +31,10 @@ export default function GetPlanBox({
   const [categoryId, setCategoryId] = useState("");
   const [priceText, setPriceText] = useState("");
   const [chosenQuoteId, setChosenQuoteId] = useState("");
+  const [waMobile, setWaMobile] = useState("");
+  const [waConsent, setWaConsent] = useState(false);
+  const [waStatus, setWaStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [waError, setWaError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
@@ -45,6 +53,48 @@ export default function GetPlanBox({
   const category = priceCategories.find((entry) => entry.id === categoryId);
   const quotes = category && priceInr > 0 ? quotePlans(category.id, priceInr) : [];
   const chosenQuote = quotes.find((quote) => quote.id === chosenQuoteId);
+
+  // Show the shop comparison only when the customer's device is in the same
+  // price band as the example we checked rival prices for.
+  const comparison = category ? comparisonFor(category.id) : undefined;
+  const sameBandAsComparison =
+    comparison !== undefined &&
+    quotes[0]?.id ===
+      quotePlans(comparison.categoryId, comparison.examplePriceInr)[0]?.id;
+
+  async function sendPriceOnWhatsApp() {
+    if (!category || waStatus === "sending") return;
+    const digits = waMobile.replace(/\D/g, "").replace(/^(91|0)(?=[6-9]\d{9}$)/, "");
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      setWaError("Please enter your 10-digit mobile number.");
+      return;
+    }
+    setWaStatus("sending");
+    setWaError("");
+    try {
+      const response = await fetch("/api/warrio/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mobile: digits,
+          categoryId: category.id,
+          devicePrice: String(priceInr),
+          contactConsent: waConsent,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        setWaStatus("idle");
+        setWaError(result.message || "Sorry, that did not go through. Please try once more.");
+        return;
+      }
+      trackEvent("generate_lead", { method: "price_on_whatsapp", category: category.id });
+      setWaStatus("sent");
+    } catch {
+      setWaStatus("idle");
+      setWaError("Sorry, that did not go through. Please check your internet and try again.");
+    }
+  }
 
   const tabClass = (active: boolean) =>
     `flex-1 rounded-xl px-4 py-3 text-sm font-bold transition ${
@@ -102,7 +152,10 @@ export default function GetPlanBox({
             Your device
             <select
               value={categoryId}
-              onChange={(event) => setCategoryId(event.target.value)}
+              onChange={(event) => {
+                setCategoryId(event.target.value);
+                setWaStatus("idle");
+              }}
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal outline-none focus:border-brand-blue"
             >
               <option value="">Choose your device</option>
@@ -120,7 +173,10 @@ export default function GetPlanBox({
               inputMode="numeric"
               placeholder="e.g. 45000"
               value={priceText}
-              onChange={(event) => setPriceText(event.target.value)}
+              onChange={(event) => {
+                setPriceText(event.target.value);
+                setWaStatus("idle");
+              }}
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal outline-none placeholder:text-slate-400 focus:border-brand-blue"
             />
           </label>
@@ -158,6 +214,11 @@ export default function GetPlanBox({
                       );
                     })}
                   </div>
+                  {sameBandAsComparison && comparison && (
+                    <div className="mt-3">
+                      <PriceCompare categoryId={comparison.categoryId} compact />
+                    </div>
+                  )}
                   {chosenQuote ? (
                     <>
                       <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-3 sm:grid-cols-2">
@@ -205,6 +266,48 @@ export default function GetPlanBox({
                       Tap a plan to continue.
                     </p>
                   )}
+                  <div className="mt-3 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 p-3">
+                    {waStatus === "sent" ? (
+                      <p className="text-sm font-semibold text-emerald-800">
+                        ✅ Done! We&apos;ll WhatsApp these prices to {waMobile.replace(/\D/g, "").slice(-10)} shortly.
+                      </p>
+                    ) : (
+                      <>
+                        <div className="text-sm font-bold text-slate-800">
+                          Not ready yet? Get these prices on WhatsApp
+                        </div>
+                        <div className="mt-2 flex gap-2">
+                          <input
+                            value={waMobile}
+                            onChange={(event) => setWaMobile(event.target.value)}
+                            placeholder="10-digit mobile number"
+                            inputMode="tel"
+                            autoComplete="tel"
+                            aria-label="Your WhatsApp mobile number"
+                            className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus:border-[#25D366]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => void sendPriceOnWhatsApp()}
+                            disabled={waStatus === "sending"}
+                            className="shrink-0 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#1EBE5A] disabled:opacity-60"
+                          >
+                            {waStatus === "sending" ? "Sending..." : "Send"}
+                          </button>
+                        </div>
+                        <label className="mt-2 flex items-start gap-2 text-xs leading-5 text-slate-600">
+                          <input
+                            type="checkbox"
+                            checked={waConsent}
+                            onChange={(event) => setWaConsent(event.target.checked)}
+                            className="mt-1"
+                          />
+                          <span>{CONTACT_CONSENT_TEXT} (optional)</span>
+                        </label>
+                        {waError && <p className="mt-1 text-sm text-red-700">{waError}</p>}
+                      </>
+                    )}
+                  </div>
                 </>
               ) : (
                 <p className="text-sm text-slate-700">

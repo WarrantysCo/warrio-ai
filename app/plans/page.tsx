@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import PageShell from "@/app/components/PageShell";
+import PriceCompare, { PriceCompareGrid } from "@/app/components/PriceCompare";
 import { priceCategories } from "@/app/data/priceList";
 import { salesRules } from "@/app/data/salesRules";
 import { lowestPrice } from "@/app/lib/agents/sales/pricing";
@@ -61,6 +62,17 @@ export default function PlansPage() {
         {salesRules.eligibility}
       </p>
 
+      <section className="mt-10">
+        <h2 className="text-2xl font-bold">Compare before you buy</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Same 1-year extended warranty, same device price. Here is what big
+          shops charge.
+        </p>
+        <div className="mt-4">
+          <PriceCompareGrid />
+        </div>
+      </section>
+
       <div className="mt-10 space-y-3">
         {priceCategories.map((category) => (
           <details
@@ -80,6 +92,9 @@ export default function PlansPage() {
               </span>
             </summary>
 
+            <div className="px-5 pb-1 empty:hidden">
+              <PriceCompare categoryId={category.id} compact />
+            </div>
             <div className="overflow-x-auto px-5 pb-5">
               <table className="w-full min-w-[420px] text-left text-sm">
                 <thead className="text-slate-600">

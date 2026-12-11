@@ -11,6 +11,10 @@ export const contact = {
     "Gautam Buddha Nagar, Noida",
     "Uttar Pradesh 201301, India",
   ],
+  // Short form for the footer on every page (2026-12-11: the full line above
+  // starts "C/O ..." and reads like a home address to customers). The full
+  // registered address stays on the Contact page.
+  footerAddress: "Registered office: Noida, Uttar Pradesh 201301, India",
   brand: "Warrantys.co",
   email: "business@warrantys.co",
   phone: "8875192691",
@@ -24,6 +28,8 @@ export const contact = {
     { label: "YouTube", href: "https://www.youtube.com/@Warrantysco" },
     { label: "Quora", href: "https://www.quora.com/profile/Amit-Verma-7060" },
     { label: "Reddit", href: "https://www.reddit.com/user/WarrantysCo/" },
-    { label: "Trustpilot", href: "https://www.trustpilot.com/review/warrantys.co" },
+    // Hidden from the footer until the page has real reviews (an empty
+    // Trustpilot page hurts trust); still listed for search engines.
+    { label: "Trustpilot", href: "https://www.trustpilot.com/review/warrantys.co", hideInFooter: true },
   ],
 };
