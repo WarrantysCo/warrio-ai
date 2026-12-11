@@ -481,6 +481,11 @@ export const guides: Guide[] = [
         answer:
           "Physical damage, liquid damage, theft or loss, cosmetic damage, and consumables like filters, batteries, or cables are excluded — these are not valid claim reasons under a Warrantys.co extended warranty.",
       },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
     ],
   },
   {
@@ -773,6 +778,11 @@ export const guides: Guide[] = [
         question: "Where can I read the terms before buying?",
         answer:
           "Check your quote at warrantys.co/plans or warrantys.co/warranty-check before paying, and you have a 7-day full refund window after buying.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
       },
     ],
   },
