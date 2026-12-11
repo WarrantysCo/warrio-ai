@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import PageShell from "@/app/components/PageShell";
 import PriceCompare, { PriceCompareGrid } from "@/app/components/PriceCompare";
+import { bandDevices, isBandDevice } from "@/app/data/bandPages";
 import { priceCategories } from "@/app/data/priceList";
 import { salesRules } from "@/app/data/salesRules";
 import { lowestPrice } from "@/app/lib/agents/sales/pricing";
@@ -18,7 +19,7 @@ const rupees = (value: number) => `₹${value.toLocaleString("en-IN")}`;
 function bandLabel(minInr: number, maxInr: number, isFirst: boolean) {
   return isFirst && minInr === 0
     ? `Up to ${rupees(maxInr)}`
-    : `${rupees(minInr)} – ${rupees(maxInr)}`;
+    : `${rupees(minInr + 1)} – ${rupees(maxInr)}`;
 }
 
 export default function PlansPage() {
@@ -95,6 +96,16 @@ export default function PlansPage() {
             <div className="px-5 pb-1 empty:hidden">
               <PriceCompare categoryId={category.id} compact />
             </div>
+            {isBandDevice(category.id) && (
+              <div className="px-5 pb-1">
+                <Link
+                  href={`/extended-warranty/${category.id}`}
+                  className="text-sm font-semibold text-brand-blue hover:text-brand-blue-dark"
+                >
+                  Compare {bandDevices[category.id].name} prices with big stores, band by band →
+                </Link>
+              </div>
+            )}
             <div className="overflow-x-auto px-5 pb-5">
               <table className="w-full min-w-[420px] text-left text-sm">
                 <thead className="text-slate-600">

@@ -31,6 +31,8 @@ export default function GetPlanBox({
   const [categoryId, setCategoryId] = useState("");
   const [priceText, setPriceText] = useState("");
   const [chosenQuoteId, setChosenQuoteId] = useState("");
+  // True while the price came from a band page link, not from the customer.
+  const [pricePreset, setPricePreset] = useState(false);
   const [waMobile, setWaMobile] = useState("");
   const [waConsent, setWaConsent] = useState(false);
   const [waStatus, setWaStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -47,6 +49,33 @@ export default function GetPlanBox({
     };
     window.addEventListener(FIND_PRICE_EVENT, openPriceTab);
     return () => window.removeEventListener(FIND_PRICE_EVENT, openPriceTab);
+  }, []);
+
+  // The /extended-warranty price-band pages link here as
+  // /?device=tv&price=30000&years=3: open "Find my price" with the device,
+  // the band and that plan already chosen.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const presetDevice = params.get("device") ?? "";
+    const presetPrice = Number(params.get("price"));
+    const presetYears = Number(params.get("years")) || 3;
+    if (!priceCategories.some((entry) => entry.id === presetDevice) || !(presetPrice > 0)) return;
+    const presetQuote = quotePlans(presetDevice, presetPrice).find(
+      (quote) => quote.tenure_years === presetYears
+    );
+    // Reading the address bar only works after the page has loaded in the
+    // browser, so these one-off presets are set here rather than in useState.
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setTab("price");
+    setCategoryId(presetDevice);
+    setPriceText(String(presetPrice));
+    setPricePreset(true);
+    if (presetQuote) setChosenQuoteId(presetQuote.id);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    window.setTimeout(
+      () => boxRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      100
+    );
   }, []);
 
   const priceInr = Number(priceText.replace(/[^\d]/g, ""));
@@ -175,10 +204,16 @@ export default function GetPlanBox({
               value={priceText}
               onChange={(event) => {
                 setPriceText(event.target.value);
+                setPricePreset(false);
                 setWaStatus("idle");
               }}
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal outline-none placeholder:text-slate-400 focus:border-brand-blue"
             />
+            {pricePreset && (
+              <span className="mt-1 block text-xs font-normal text-slate-600">
+                Please change this to the exact price on your bill.
+              </span>
+            )}
           </label>
 
           {category && priceInr > 0 && (
