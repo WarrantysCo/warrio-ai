@@ -5,6 +5,7 @@ import GoogleCustomerReviewsBadge from "./components/GoogleCustomerReviewsBadge"
 import PartnerTracker from "./components/PartnerTracker";
 import AiReferralTracker from "./components/AiReferralTracker";
 import { contact } from "./data/contact";
+import WhatsAppButton from "./components/WhatsAppButton";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PartnerTracker />
         <AiReferralTracker />
         <GoogleCustomerReviewsBadge />
+        <WhatsAppButton />
       </body>
     </html>
   );
