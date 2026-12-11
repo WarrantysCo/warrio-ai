@@ -483,4 +483,297 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "how-much-does-tv-extended-warranty-cost",
+    title: "How Much Does TV Extended Warranty Cost in India?",
+    metaDescription:
+      "Real tv extended warranty prices in India by purchase-price band, for 1, 2 and 3 years, and what affects the price.",
+    categoryId: "tv",
+    intro:
+      "The price of a tv extended warranty depends on what you paid for the tv, not on its brand or size. Warrantys.co prices it in bands of the purchase price, from Rs 1,695 for 1 year for a tv bought at Rs 20,000 to Rs 30,000. The exact price for your tv is at warrantys.co/plans or warrantys.co/warranty-check.",
+    faqs: [
+      {
+        question: "How much does tv extended warranty cost?",
+        answer:
+          "A TV priced Rs 20,000 to Rs 30,000 costs Rs 1,695 for 1 year, Rs 2,100 for 2 years and Rs 2,775 for 3 years. A TV priced Rs 30,000 to Rs 40,000 costs Rs 2,260 for 1 year, Rs 2,800 for 2 years and Rs 3,700 for 3 years. A TV priced Rs 40,000 to Rs 50,000 costs Rs 2,825 for 1 year, Rs 3,500 for 2 years and Rs 4,625 for 3 years. A TV priced Rs 50,000 to Rs 60,000 costs Rs 3,390 for 1 year, Rs 4,200 for 2 years and Rs 5,550 for 3 years. A TV priced Rs 60,000 to Rs 70,000 costs Rs 3,955 for 1 year, Rs 4,900 for 2 years and Rs 6,475 for 3 years. A TV priced Rs 70,000 to Rs 100,000 costs Rs 5,650 for 1 year, Rs 7,000 for 2 years and Rs 9,250 for 3 years.",
+      },
+      {
+        question: "What decides the price of a tv extended warranty?",
+        answer:
+          "The purchase price on your invoice. Plans are priced in bands of the invoice value (for example Rs 30,000 to Rs 40,000), and the plan length: 1, 2 or 3 years. Brand and screen or capacity size do not change the price on their own.",
+      },
+      {
+        question: "Is the 1-year or 3-year plan better for a tv?",
+        answer:
+          "The 1-year plan costs the least and covers the year right after the brand warranty. The 3-year plan costs less per year and covers a longer period, which suits a device you plan to keep for many years. You can choose when you see your quote.",
+      },
+      {
+        question: "How long after buying my tv can I buy extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running.",
+      },
+      {
+        question: "Can I check the exact price for my tv for free?",
+        answer:
+          "Yes. Upload your bill at warrantys.co/warranty-check to see your warranty end date and your plan price, with no obligation to buy.",
+      },
+    ],
+  },
+  {
+    slug: "how-much-does-fridge-extended-warranty-cost",
+    title: "How Much Does Refrigerator Extended Warranty Cost in India?",
+    metaDescription:
+      "Real refrigerator extended warranty prices in India by purchase-price band, for 1, 2 and 3 years, and what affects the price.",
+    categoryId: "refrigerator",
+    intro:
+      "The price of a refrigerator extended warranty depends on what you paid for the refrigerator, not on its brand or size. Warrantys.co prices it in bands of the purchase price, from Rs 550 for 1 year for a refrigerator bought at Rs 0 to Rs 10,000. The exact price for your refrigerator is at warrantys.co/plans or warrantys.co/warranty-check.",
+    faqs: [
+      {
+        question: "How much does refrigerator extended warranty cost?",
+        answer:
+          "A Refrigerator priced Rs 0 to Rs 10,000 costs Rs 550 for 1 year, Rs 675 for 2 years and Rs 880 for 3 years. A Refrigerator priced Rs 10,000 to Rs 20,000 costs Rs 1,100 for 1 year, Rs 1,350 for 2 years and Rs 1,760 for 3 years. A Refrigerator priced Rs 20,000 to Rs 30,000 costs Rs 1,650 for 1 year, Rs 2,025 for 2 years and Rs 2,640 for 3 years. A Refrigerator priced Rs 30,000 to Rs 40,000 costs Rs 2,200 for 1 year, Rs 2,700 for 2 years and Rs 3,520 for 3 years. A Refrigerator priced Rs 40,000 to Rs 50,000 costs Rs 2,750 for 1 year, Rs 3,375 for 2 years and Rs 4,400 for 3 years. A Refrigerator priced Rs 50,000 to Rs 60,000 costs Rs 3,300 for 1 year, Rs 4,050 for 2 years and Rs 5,280 for 3 years.",
+      },
+      {
+        question: "What decides the price of a refrigerator extended warranty?",
+        answer:
+          "The purchase price on your invoice. Plans are priced in bands of the invoice value (for example Rs 30,000 to Rs 40,000), and the plan length: 1, 2 or 3 years. Brand and screen or capacity size do not change the price on their own.",
+      },
+      {
+        question: "Is the 1-year or 3-year plan better for a refrigerator?",
+        answer:
+          "The 1-year plan costs the least and covers the year right after the brand warranty. The 3-year plan costs less per year and covers a longer period, which suits a device you plan to keep for many years. You can choose when you see your quote.",
+      },
+      {
+        question: "How long after buying my refrigerator can I buy extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running.",
+      },
+      {
+        question: "Can I check the exact price for my refrigerator for free?",
+        answer:
+          "Yes. Upload your bill at warrantys.co/warranty-check to see your warranty end date and your plan price, with no obligation to buy.",
+      },
+    ],
+  },
+  {
+    slug: "how-much-does-ac-extended-warranty-cost",
+    title: "How Much Does AC Extended Warranty Cost in India?",
+    metaDescription:
+      "Real ac extended warranty prices in India by purchase-price band, for 1, 2 and 3 years, and what affects the price.",
+    categoryId: "ac",
+    intro:
+      "The price of a ac extended warranty depends on what you paid for the ac, not on its brand or size. Warrantys.co prices it in bands of the purchase price, from Rs 1,740 for 1 year for a ac bought at Rs 20,000 to Rs 30,000. The exact price for your ac is at warrantys.co/plans or warrantys.co/warranty-check.",
+    faqs: [
+      {
+        question: "How much does ac extended warranty cost?",
+        answer:
+          "A AC priced Rs 20,000 to Rs 30,000 costs Rs 1,740 for 1 year, Rs 2,190 for 2 years and Rs 2,850 for 3 years. A AC priced Rs 30,000 to Rs 40,000 costs Rs 2,320 for 1 year, Rs 2,920 for 2 years and Rs 3,800 for 3 years. A AC priced Rs 40,000 to Rs 50,000 costs Rs 2,900 for 1 year, Rs 3,650 for 2 years and Rs 4,750 for 3 years. A AC priced Rs 50,000 to Rs 60,000 costs Rs 3,480 for 1 year, Rs 4,380 for 2 years and Rs 5,700 for 3 years. A AC priced Rs 60,000 to Rs 70,000 costs Rs 4,060 for 1 year, Rs 5,110 for 2 years and Rs 6,650 for 3 years. A AC priced Rs 70,000 to Rs 100,000 costs Rs 5,800 for 1 year, Rs 7,300 for 2 years and Rs 9,500 for 3 years.",
+      },
+      {
+        question: "What decides the price of a ac extended warranty?",
+        answer:
+          "The purchase price on your invoice. Plans are priced in bands of the invoice value (for example Rs 30,000 to Rs 40,000), and the plan length: 1, 2 or 3 years. Brand and screen or capacity size do not change the price on their own.",
+      },
+      {
+        question: "Is the 1-year or 3-year plan better for a ac?",
+        answer:
+          "The 1-year plan costs the least and covers the year right after the brand warranty. The 3-year plan costs less per year and covers a longer period, which suits a device you plan to keep for many years. You can choose when you see your quote.",
+      },
+      {
+        question: "How long after buying my ac can I buy extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running.",
+      },
+      {
+        question: "Can I check the exact price for my ac for free?",
+        answer:
+          "Yes. Upload your bill at warrantys.co/warranty-check to see your warranty end date and your plan price, with no obligation to buy.",
+      },
+    ],
+  },
+  {
+    slug: "how-much-does-laptop-extended-warranty-cost",
+    title: "How Much Does Laptop Extended Warranty Cost in India?",
+    metaDescription:
+      "Real laptop extended warranty prices in India by purchase-price band, for 1, 2 and 3 years, and what affects the price.",
+    categoryId: "laptop",
+    intro:
+      "The price of a laptop extended warranty depends on what you paid for the laptop, not on its brand or size. Warrantys.co prices it in bands of the purchase price, from Rs 863 for 1 year for a laptop bought at Rs 0 to Rs 15,000. The exact price for your laptop is at warrantys.co/plans or warrantys.co/warranty-check.",
+    faqs: [
+      {
+        question: "How much does laptop extended warranty cost?",
+        answer:
+          "A Laptop priced Rs 0 to Rs 15,000 costs Rs 863 for 1 year, Rs 1,050 for 2 years and Rs 1,425 for 3 years. A Laptop priced Rs 15,000 to Rs 20,000 costs Rs 1,150 for 1 year, Rs 1,400 for 2 years and Rs 1,900 for 3 years. A Laptop priced Rs 20,000 to Rs 30,000 costs Rs 1,725 for 1 year, Rs 2,100 for 2 years and Rs 2,850 for 3 years. A Laptop priced Rs 30,000 to Rs 40,000 costs Rs 2,300 for 1 year, Rs 2,800 for 2 years and Rs 3,800 for 3 years. A Laptop priced Rs 40,000 to Rs 50,000 costs Rs 2,875 for 1 year, Rs 3,500 for 2 years and Rs 4,750 for 3 years. A Laptop priced Rs 50,000 to Rs 60,000 costs Rs 3,450 for 1 year, Rs 4,200 for 2 years and Rs 5,700 for 3 years. A Laptop priced Rs 60,000 to Rs 70,000 costs Rs 4,025 for 1 year, Rs 4,900 for 2 years and Rs 6,650 for 3 years. A Laptop priced Rs 70,000 to Rs 100,000 costs Rs 5,750 for 1 year, Rs 7,000 for 2 years and Rs 9,500 for 3 years.",
+      },
+      {
+        question: "What decides the price of a laptop extended warranty?",
+        answer:
+          "The purchase price on your invoice. Plans are priced in bands of the invoice value (for example Rs 30,000 to Rs 40,000), and the plan length: 1, 2 or 3 years. Brand and screen or capacity size do not change the price on their own.",
+      },
+      {
+        question: "Is the 1-year or 3-year plan better for a laptop?",
+        answer:
+          "The 1-year plan costs the least and covers the year right after the brand warranty. The 3-year plan costs less per year and covers a longer period, which suits a device you plan to keep for many years. You can choose when you see your quote.",
+      },
+      {
+        question: "How long after buying my laptop can I buy extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running.",
+      },
+      {
+        question: "Can I check the exact price for my laptop for free?",
+        answer:
+          "Yes. Upload your bill at warrantys.co/warranty-check to see your warranty end date and your plan price, with no obligation to buy.",
+      },
+    ],
+  },
+  {
+    slug: "how-much-does-washing-machine-extended-warranty-cost",
+    title: "How Much Does Washing Machine Extended Warranty Cost in India?",
+    metaDescription:
+      "Real washing machine extended warranty prices in India by purchase-price band, for 1, 2 and 3 years, and what affects the price.",
+    categoryId: "washing-machine",
+    intro:
+      "The price of a washing machine extended warranty depends on what you paid for the washing machine, not on its brand or size. Warrantys.co prices it in bands of the purchase price, from Rs 550 for 1 year for a washing machine bought at Rs 0 to Rs 10,000. The exact price for your washing machine is at warrantys.co/plans or warrantys.co/warranty-check.",
+    faqs: [
+      {
+        question: "How much does washing machine extended warranty cost?",
+        answer:
+          "A Washing Machine priced Rs 0 to Rs 10,000 costs Rs 550 for 1 year, Rs 675 for 2 years and Rs 880 for 3 years. A Washing Machine priced Rs 10,000 to Rs 20,000 costs Rs 1,100 for 1 year, Rs 1,350 for 2 years and Rs 1,760 for 3 years. A Washing Machine priced Rs 20,000 to Rs 30,000 costs Rs 1,650 for 1 year, Rs 2,025 for 2 years and Rs 2,640 for 3 years. A Washing Machine priced Rs 30,000 to Rs 40,000 costs Rs 2,200 for 1 year, Rs 2,700 for 2 years and Rs 3,520 for 3 years. A Washing Machine priced Rs 40,000 to Rs 50,000 costs Rs 2,750 for 1 year, Rs 3,375 for 2 years and Rs 4,400 for 3 years. A Washing Machine priced Rs 50,000 to Rs 60,000 costs Rs 3,300 for 1 year, Rs 4,050 for 2 years and Rs 5,280 for 3 years.",
+      },
+      {
+        question: "What decides the price of a washing machine extended warranty?",
+        answer:
+          "The purchase price on your invoice. Plans are priced in bands of the invoice value (for example Rs 30,000 to Rs 40,000), and the plan length: 1, 2 or 3 years. Brand and screen or capacity size do not change the price on their own.",
+      },
+      {
+        question: "Is the 1-year or 3-year plan better for a washing machine?",
+        answer:
+          "The 1-year plan costs the least and covers the year right after the brand warranty. The 3-year plan costs less per year and covers a longer period, which suits a device you plan to keep for many years. You can choose when you see your quote.",
+      },
+      {
+        question: "How long after buying my washing machine can I buy extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running.",
+      },
+      {
+        question: "Can I check the exact price for my washing machine for free?",
+        answer:
+          "Yes. Upload your bill at warrantys.co/warranty-check to see your warranty end date and your plan price, with no obligation to buy.",
+      },
+    ],
+  },
+  {
+    slug: "extended-warranty-price-list-india",
+    title: "Extended Warranty Price List in India (TV, Fridge, AC, Laptop, Washing Machine)",
+    metaDescription:
+      "Extended warranty prices in India for TV, refrigerator, AC, laptop and washing machine by purchase-price band, for 1, 2 and 3 years.",
+    categoryId: "tv",
+    intro:
+      "Extended warranty on Warrantys.co is priced by the purchase price on your invoice. Examples for a 1-year plan: a TV bought at Rs 30,000 to Rs 40,000 costs Rs 2,260, a refrigerator at Rs 20,000 to Rs 30,000 costs Rs 1,650, an AC at Rs 30,000 to Rs 40,000 costs Rs 2,320, a laptop at Rs 40,000 to Rs 50,000 costs Rs 2,875, and a washing machine at Rs 20,000 to Rs 30,000 costs Rs 1,650. Your exact price is at warrantys.co/plans.",
+    faqs: [
+      {
+        question: "What is the price of extended warranty for a TV?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,695 / 2,100 / 2,775 for a TV bought at Rs 20,000 to Rs 30,000; Rs 2,260 / 2,800 / 3,700 for Rs 30,000 to Rs 40,000; Rs 2,825 / 3,500 / 4,625 for Rs 40,000 to Rs 50,000; Rs 3,390 / 4,200 / 5,550 for Rs 50,000 to Rs 60,000.",
+      },
+      {
+        question: "What is the price of extended warranty for a refrigerator or washing machine?",
+        answer:
+          "Both use the same bands. For 1 / 2 / 3 years: Rs 550 / 675 / 880 up to Rs 10,000; Rs 1,100 / 1,350 / 1,760 for Rs 10,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,640 for Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for Rs 30,000 to Rs 40,000.",
+      },
+      {
+        question: "What is the price of extended warranty for an AC?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,740 / 2,190 / 2,850 for an AC bought at Rs 20,000 to Rs 30,000; Rs 2,320 / 2,920 / 3,800 for Rs 30,000 to Rs 40,000; Rs 2,900 / 3,650 / 4,750 for Rs 40,000 to Rs 50,000; Rs 3,480 / 4,380 / 5,700 for Rs 50,000 to Rs 60,000.",
+      },
+      {
+        question: "What is the price of extended warranty for a laptop?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,150 / 1,400 / 1,900 for a laptop bought at Rs 15,000 to Rs 20,000; Rs 1,725 / 2,100 / 2,850 for Rs 20,000 to Rs 30,000; Rs 2,300 / 2,800 / 3,800 for Rs 30,000 to Rs 40,000; Rs 2,875 / 3,500 / 4,750 for Rs 40,000 to Rs 50,000; Rs 3,450 / 4,200 / 5,700 for Rs 50,000 to Rs 60,000.",
+      },
+      {
+        question: "Do prices change with brand or discounts?",
+        answer:
+          "No. The price follows the invoice value and the plan length only. There are no discount codes, so the price you see in your quote is the price you pay.",
+      },
+      {
+        question: "Which devices are eligible?",
+        answer:
+          "New devices bought through official channels with a valid invoice, within 9 months (270 days) of the purchase date.",
+      },
+    ],
+  },
+  {
+    slug: "brand-vs-shop-vs-independent-extended-warranty",
+    title: "Brand, Shop or Independent Extended Warranty: Which Is Better?",
+    metaDescription:
+      "The difference between a brand's own extended warranty, a shop's add-on plan and an independent extended warranty, and what to compare before you buy.",
+    categoryId: "tv",
+    intro:
+      "There are three places to buy extended warranty: the brand itself, the shop where you bought the device, or an independent provider like Warrantys.co. The cover can look similar on paper, so compare four things: price, what is excluded, how repairs are done, and what happens if the device cannot be repaired.",
+    faqs: [
+      {
+        question: "What is the difference between brand, shop and independent extended warranty?",
+        answer:
+          "A brand plan is sold by the manufacturer for its own products. A shop plan is an add-on sold at the counter when you buy the device, often decided in a hurry. An independent plan is sold separately by a provider such as Warrantys.co, so you can compare, take your time, and buy within 9 months of purchase rather than only at the counter.",
+      },
+      {
+        question: "When can I buy an independent extended warranty?",
+        answer:
+          "On Warrantys.co you can buy within 9 months (270 days) of your invoice date, so you are not forced to decide at the shop.",
+      },
+      {
+        question: "What should I compare before buying any extended warranty?",
+        answer:
+          "The total price for the years you need, what is not covered (physical damage, liquid damage, theft and cosmetic damage are usually excluded), whether repairs are cashless with genuine parts, and what you get if the device cannot be repaired.",
+      },
+      {
+        question: "What does a Warrantys.co plan include?",
+        answer:
+          "Cashless repair with genuine parts through authorized technicians for manufacturing defects and electrical or mechanical breakdowns, and a replacement or full refund with no depreciation cut if the device cannot be repaired.",
+      },
+      {
+        question: "Can I cancel if I change my mind?",
+        answer:
+          "Yes, there is a 7-day full refund window.",
+      },
+    ],
+  },
+  {
+    slug: "what-extended-warranty-does-not-cover",
+    title: "What Does Extended Warranty Not Cover?",
+    metaDescription:
+      "The usual exclusions of an extended warranty in India: physical and liquid damage, theft, cosmetic damage and consumables, explained before you buy.",
+    categoryId: "tv",
+    intro:
+      "An extended warranty covers breakdowns, not accidents. On Warrantys.co it covers manufacturing defects and electrical or mechanical breakdowns after the brand warranty. It does not cover physical damage, liquid damage, theft or loss, cosmetic damage, or consumables such as filters, batteries and cables.",
+    faqs: [
+      {
+        question: "What is not covered by an extended warranty?",
+        answer:
+          "Physical damage such as a cracked screen from a fall, liquid damage, theft or loss, cosmetic damage like scratches and dents, and consumables like filters, batteries and cables.",
+      },
+      {
+        question: "What is covered?",
+        answer:
+          "Manufacturing defects and electrical or mechanical breakdowns, repaired cashless with genuine parts by authorized technicians.",
+      },
+      {
+        question: "Is a broken TV screen covered?",
+        answer:
+          "A screen that fails on its own because of a manufacturing or electrical fault is covered. A screen broken by impact is physical damage and is not covered.",
+      },
+      {
+        question: "What if my device cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction.",
+      },
+      {
+        question: "Where can I read the terms before buying?",
+        answer:
+          "Check your quote at warrantys.co/plans or warrantys.co/warranty-check before paying, and you have a 7-day full refund window after buying.",
+      },
+    ],
+  },
 ];
