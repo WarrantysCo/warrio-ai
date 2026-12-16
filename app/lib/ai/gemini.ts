@@ -24,6 +24,10 @@ const MODEL_REQUEST_TIMEOUT_MS = 20_000;
 const DEFAULT_TOTAL_BUDGET_MS = 45_000;
 // Not worth starting another model with less time than this left.
 const MIN_ATTEMPT_MS = 5_000;
+// Google's 503 "high demand" is usually a brief spike (seconds, not minutes).
+// A short pause before the next model gives it a chance to clear instead of
+// hitting every model back-to-back while all of them are still overloaded.
+const OVERLOAD_BACKOFF_MS = 2_000;
 
 const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 const fileManager = apiKey
@@ -63,6 +67,15 @@ export function isRetryableGeminiError(error: unknown) {
   return true;
 }
 
+// 429 (rate limited) and 503 (overloaded) mean Google itself is the
+// bottleneck right now, not our request, so a brief pause actually helps.
+function isOverloadedError(error: unknown) {
+  return (
+    error instanceof GoogleGenerativeAIFetchError &&
+    (error.status === 429 || error.status === 503)
+  );
+}
+
 function describeError(error: unknown) {
   if (error instanceof GoogleGenerativeAIAbortError) return "timed out";
   if (error instanceof GoogleGenerativeAIFetchError && error.status !== undefined) {
@@ -100,6 +113,11 @@ export function createModel(systemInstruction?: string) {
           failures.push(`${model}: ${describeError(error)}`);
           if (!isRetryableGeminiError(error)) throw error;
           console.error(`Gemini ${model} failed (${describeError(error)}), trying the next model.`);
+
+          if (isOverloadedError(error)) {
+            const pause = Math.min(OVERLOAD_BACKOFF_MS, deadline - Date.now() - MIN_ATTEMPT_MS);
+            if (pause > 0) await new Promise((resolve) => setTimeout(resolve, pause));
+          }
         }
       }
 
