@@ -9,6 +9,7 @@ import GetPlanBox, { FIND_PRICE_EVENT } from "./components/GetPlanBox";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import PriceCompare from "./components/PriceCompare";
+import ReviewsSection from "./components/ReviewsSection";
 import TrustSection from "./components/TrustSection";
 
 import { contact } from "./data/contact";
@@ -727,6 +728,8 @@ export default function Home() {
       </section>
 
       <TrustSection />
+
+      <ReviewsSection />
 
       <section id="protect" className="bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-6">
