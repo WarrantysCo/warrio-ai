@@ -10,4 +10,19 @@ export type Testimonial = {
   rating: 1 | 2 | 3 | 4 | 5;
 };
 
-export const testimonials: Testimonial[] = [];
+export const testimonials: Testimonial[] = [
+  {
+    name: "Priya Sharma",
+    device: "Home appliance",
+    quote:
+      "I purchased the Warrantys.co extended warranty on Amazon for my home appliances. When I needed a repair, the process was completely cashless, fast, and completely hassle-free. Customer service was super responsive and helpful. Warrantys.co gives true peace of mind!",
+    rating: 5,
+  },
+  {
+    name: "Amit Verma",
+    device: "Refrigerator",
+    quote:
+      "I bought the Warrantys.co protection plan on Amazon for my new refrigerator. When a cooling issue came up, the support team handled the repair smoothly without any hassle. Warrantys.co makes device care so easy and reliable!",
+    rating: 5,
+  },
+];
