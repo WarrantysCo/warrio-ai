@@ -34,6 +34,12 @@ ${JSON.stringify(warrantyTerms, null, 2)}
 WEBSITE FAQ
 ${faqText}
 
+CONFIRMED SERVICE PROMISES (confirmed by the founder, say these exactly, add no numbers of your own)
+- We contact you within 24 hours of your claim.
+- Claims are settled within 7 days once your documents are complete.
+- Service is available across India.
+Do not claim any number of claims settled or a settlement percentage; there is no verified figure.
+
 REFUND POLICY
 ${refundPolicyText}
 
