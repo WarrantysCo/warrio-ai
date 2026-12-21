@@ -794,6 +794,15 @@ export const guides: Guide[] = [
     categoryId: "washing-machine",
     intro:
       "A dishwasher works with water, heat and a pump every day, so a motor, pump or control-board fault after the 1-year brand warranty can be expensive. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. Dishwashers use the same price bands as washing machines, based on the purchase price on your invoice.",
+    video: {
+      youtubeId: "LM3Y1JoZjmQ",
+      title: "Dishwasher repair after warranty ends? Extended warranty explained | Warrantys.co",
+      description:
+        "A short explainer on what a dishwasher repair can cost after the brand warranty ends, and how an extended warranty from Warrantys.co covers it.",
+      uploadDate: "2026-11-20",
+      transcript:
+        "A short video about dishwasher repair after the brand warranty ends and how an extended warranty plan from Warrantys.co works.",
+    },
     faqs: [
       {
         question: "Is extended warranty worth it for a dishwasher?",
