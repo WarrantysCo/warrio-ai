@@ -786,4 +786,45 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "dishwasher-extended-warranty",
+    title: "Dishwasher Extended Warranty in India: Is It Worth It?",
+    metaDescription:
+      "What a dishwasher extended warranty covers in India, what it costs by purchase price, and how long after buying you can get one.",
+    categoryId: "washing-machine",
+    intro:
+      "A dishwasher works with water, heat and a pump every day, so a motor, pump or control-board fault after the 1-year brand warranty can be expensive. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. Dishwashers use the same price bands as washing machines, based on the purchase price on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a dishwasher?",
+        answer:
+          "For most dishwashers, yes. They have a pump, motor, heating element and electronic board, and a single repair after the brand warranty ends can cost as much as a year or more of cover. A 1-year plan on a dishwasher bought at Rs 30,000 to Rs 40,000 costs Rs 2,200.",
+      },
+      {
+        question: "How much does dishwasher extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,650 / 2,025 / 2,640 for a dishwasher bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,400 for Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,280 for Rs 50,000 to Rs 60,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "What does a dishwasher extended warranty cover?",
+        answer:
+          "Manufacturing defects and electrical or mechanical breakdowns, with cashless repair using genuine parts by authorized technicians. Physical damage, liquid damage outside normal use, theft, cosmetic damage and consumables such as filters are not covered.",
+      },
+      {
+        question: "How long after buying can I get one?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running.",
+      },
+      {
+        question: "What if my dishwasher cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "Can I check my warranty end date for free first?",
+        answer:
+          "Yes. Upload your bill at warrantys.co/warranty-check to see your brand warranty end date and your plan price, with no obligation to buy.",
+      },
+    ],
+  },
 ];
