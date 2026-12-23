@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { adminAuthRequired, isAdminAllowed } from "@/app/lib/adminAuth";
+import { claimAdminAction } from "@/app/lib/adminOnce";
 import { logCertificateEmailToHubSpot } from "@/app/lib/integrations/hubspot";
 import { readLeads } from "@/app/lib/integrations/leadStore";
 import { reportProblem } from "@/app/lib/monitoring/problems";
@@ -10,6 +11,10 @@ import { siteUrl } from "@/app/lib/warranty/link";
 import { readWarrantyStatus, saveWarrantyRecord } from "@/app/lib/warranty/store";
 
 export const dynamic = "force-dynamic";
+
+// A certificate that went out less than this long ago is not sent again, so
+// repeated taps or a page reload can't email the customer twice.
+const RESEND_COOLDOWN_MS = 10 * 60 * 1000;
 
 function getTenure(planName: string) {
   const match = planName.match(/(\d+)-year/);
@@ -31,10 +36,30 @@ export async function POST(request: Request) {
   const back = new URL("/admin/warranty", siteUrl());
   if (!leadReference) return NextResponse.redirect(back, 303);
 
+  const release = claimAdminAction(`certificate:${leadReference}`);
+  if (!release) {
+    back.searchParams.set("sent", leadReference);
+    return NextResponse.redirect(back, 303);
+  }
+  try {
+    return await sendOnce(leadReference, planStartDate, planEndDate, back);
+  } finally {
+    release();
+  }
+}
+
+async function sendOnce(leadReference: string, planStartDate: string, planEndDate: string, back: URL) {
+
   const lead = (await readLeads()).findLast((row) => row.lead_reference === leadReference);
   const status = await readWarrantyStatus(leadReference);
   const details = status.details;
   if (!lead || !details) return NextResponse.redirect(back, 303);
+
+  if (status.sent && Date.now() - new Date(status.sent.date).getTime() < RESEND_COOLDOWN_MS) {
+    back.searchParams.set("error", leadReference);
+    back.searchParams.set("reason", "it was already emailed less than 10 minutes ago, so it was not sent again");
+    return NextResponse.redirect(back, 303);
+  }
 
   const pdf = await buildCertificatePdf({
     orderId: leadReference,

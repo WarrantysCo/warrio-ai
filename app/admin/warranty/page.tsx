@@ -1,3 +1,4 @@
+import { SubmitOnceButton } from "@/app/admin/SubmitOnceButton";
 import { readLeads } from "@/app/lib/integrations/leadStore";
 import { planEndDate, planStartDate } from "@/app/lib/warranty/certificate";
 import { readWarrantyQueue } from "@/app/lib/warranty/store";
@@ -161,12 +162,12 @@ export default async function WarrantyAdminPage({
                   />
                 </label>
               </div>
-              <button
-                type="submit"
+              <SubmitOnceButton
+                pendingLabel="Sending… please wait"
                 className="mt-4 rounded-xl bg-brand-blue px-4 py-2 font-bold text-white hover:bg-brand-blue-dark"
               >
                 {row.sent ? "Re-send certificate" : "Approve and send certificate"}
-              </button>
+              </SubmitOnceButton>
             </form>
           );
         })}
