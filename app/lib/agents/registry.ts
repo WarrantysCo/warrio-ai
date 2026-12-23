@@ -17,7 +17,7 @@ export const agents: Record<AgentId, WarrioAgent> = {
   shipping: {
     id: "shipping",
     title: "Shipping",
-    job: "Pickup and drop of devices for repair.",
+    job: "Pickup and drop of devices for repair (free for small appliances; chargeable for large appliances sent to a service centre).",
     status: "planned",
   },
   whatsapp: {

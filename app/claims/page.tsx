@@ -17,7 +17,7 @@ const steps = [
   },
   {
     title: "We send an expert",
-    text: "We give your request to an authorised service partner. They attend to it within 72 hours: at home for big appliances, or by pickup or at a service centre for small devices.",
+    text: "We give your request to an authorised service partner. For big appliances, a technician visits your home. For small devices, we pick up and drop off free of cost. If a big appliance needs to go to a service centre, pickup and drop-off may carry a transport charge.",
   },
   {
     title: "Your device is fixed",
@@ -34,7 +34,7 @@ export default function ClaimsPage() {
     <PageShell
       eyebrow="Raise a Claim"
       title="Device stopped working?"
-      intro="Raise a service request any time. There are no extra charges for visits or parts."
+      intro="Raise a service request any time. There are no extra charges for visits or parts. Pickup and drop-off is free for small appliances; for large appliances needing a service centre, transport may carry a charge."
     >
       <div className="grid gap-4 sm:grid-cols-3">
         <a

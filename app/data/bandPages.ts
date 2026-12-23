@@ -314,7 +314,7 @@ export const bandCovered = [
 ];
 
 export const bandNotCovered =
-  "Physical or liquid damage, theft, cosmetic damage, accessories (remote, cables, batteries), power problems, and repairs by unauthorised shops.";
+  "Physical or liquid damage, theft, cosmetic damage, accessories (remote, cables, batteries), power problems, and repairs by unauthorised shops. A technician visits your home first; if the device must go to a service centre, pickup/drop-off transport may carry a charge.";
 
 export const bandSteps = [
   "Enter what you paid and pick 1, 2 or 3 years.",
