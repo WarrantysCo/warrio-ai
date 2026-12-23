@@ -79,6 +79,7 @@ const columns = [
   {
     title: "Help",
     links: [
+      { href: "/guides", label: "Guides" },
       { href: "/faq", label: "FAQ" },
       { href: "/contact", label: "Contact Us" },
       { href: "/partners", label: "Become a Partner" },

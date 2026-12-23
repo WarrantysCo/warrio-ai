@@ -4,6 +4,7 @@ import Link from "next/link";
 const navLinks = [
   { href: "/warranty-check", label: "Free Warranty Check" },
   { href: "/plans", label: "Plans & Prices" },
+  { href: "/guides", label: "Guides" },
   { href: "/#how", label: "How It Works" },
   { href: "/claims", label: "Raise a Claim" },
   { href: "/faq", label: "FAQ" },
