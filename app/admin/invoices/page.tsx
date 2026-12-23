@@ -1,3 +1,4 @@
+import { SubmitOnceButton } from "@/app/admin/SubmitOnceButton";
 import { readInvoices } from "@/app/lib/invoices/store";
 import { readLeads } from "@/app/lib/integrations/leadStore";
 import { readWarrantyStatuses } from "@/app/lib/warranty/store";
@@ -88,21 +89,25 @@ export default async function InvoicesPage({
                       ) : (
                         <form action="/api/admin/invoices/approve" method="post">
                           <input type="hidden" name="leadReference" value={details.lead_reference} />
-                          <button className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700">
+                          <SubmitOnceButton
+                            pendingLabel="Signing and sending…"
+                            className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
+                          >
                             Approve &amp; send
-                          </button>
+                          </SubmitOnceButton>
                         </form>
                       )}
                     </>
                   ) : (
                     <form action="/api/admin/invoices/create" method="post">
                       <input type="hidden" name="leadReference" value={details.lead_reference} />
-                      <button
+                      <SubmitOnceButton
                         disabled={!connected}
+                        pendingLabel="Creating… please wait"
                         className="rounded-lg bg-brand-blue px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-brand-blue-dark disabled:cursor-not-allowed disabled:bg-slate-300"
                       >
                         Create invoice
-                      </button>
+                      </SubmitOnceButton>
                     </form>
                   )}
                 </div>
