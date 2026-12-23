@@ -9,6 +9,7 @@ import GetPlanBox, { FIND_PRICE_EVENT } from "./components/GetPlanBox";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import PriceCompare from "./components/PriceCompare";
+import ReviewsSection from "./components/ReviewsSection";
 import TrustSection from "./components/TrustSection";
 
 import { contact } from "./data/contact";
@@ -100,6 +101,38 @@ const BILL_REQUEST_TIMEOUT_MS = 60_000;
 // "Failed to fetch" on Android), the wait ran out, or the hosting server sent
 // back an error page instead of Warrio's answer. Worth one automatic retry.
 class NoAnswerError extends Error {}
+
+// Plain text questions answer much faster than a bill upload, but the same
+// dropped-connection retry applies.
+const CHAT_REQUEST_TIMEOUT_MS = 30_000;
+
+async function postChatText(payload: Record<string, unknown>) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CHAT_REQUEST_TIMEOUT_MS);
+  try {
+    let response: Response;
+    try {
+      response = await fetch("/api/warrio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+    } catch (error) {
+      throw new NoAnswerError(
+        controller.signal.aborted
+          ? `no answer within ${CHAT_REQUEST_TIMEOUT_MS / 1000}s`
+          : error instanceof Error ? error.message : String(error)
+      );
+    }
+    const result = await response.json().catch(() => {
+      throw new NoAnswerError(`server sent an error page (status ${response.status})`);
+    });
+    return { response, result };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 async function postBill(formData: FormData) {
   const controller = new AbortController();
@@ -425,18 +458,32 @@ export default function Home() {
         response = billResponse;
         result = billResult;
       } else {
-        response = await fetch("/api/warrio", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            message: trimmedQuestion,
-            selectedProduct: selectedProduct || undefined,
-            chatId: getChatId(),
-          }),
-        });
-        result = await response.json();
+        const payload = {
+          message: trimmedQuestion,
+          selectedProduct: selectedProduct || undefined,
+          chatId: getChatId(),
+        };
+        let sent: Awaited<ReturnType<typeof postChatText>>;
+        try {
+          sent = await postChatText(payload);
+        } catch (firstError) {
+          if (!(firstError instanceof NoAnswerError)) throw firstError;
+          // One quiet retry: most dropped connections work the second time.
+          setAnswer("The connection dropped for a moment. Trying once more...");
+          try {
+            sent = await postChatText(payload);
+          } catch (secondError) {
+            const reason = secondError instanceof Error ? secondError.message : String(secondError);
+            reportFromBrowser({
+              kind: "form_failed",
+              message: `Warrio chat got no answer after 2 tries: ${reason} (first try: ${firstError.message})`,
+            });
+            setAnswer("Warrio is temporarily unavailable. Please try again.");
+            return;
+          }
+        }
+        response = sent.response;
+        result = sent.result;
 
         if (!response.ok || !result?.success) {
           setAnswer(
@@ -681,6 +728,8 @@ export default function Home() {
       </section>
 
       <TrustSection />
+
+      <ReviewsSection />
 
       <section id="protect" className="bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-6">
