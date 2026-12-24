@@ -167,10 +167,12 @@ export async function POST(request: Request) {
 
     // Credit the partner whose link or QR code brought this customer, if any.
     const partnerCode = await activePartnerCode(request).catch(() => "");
+    const heardFrom = getValue(values, "heardFrom").replace(/[\r\n]+/g, " ").slice(0, 40);
     const attribution = cleanAttribution(getValue(values, "attribution"));
     const leadWithLink = {
       ...lead,
       ...(attribution ? { attribution } : {}),
+      ...(heardFrom ? { heard_from: heardFrom } : {}),
       payment_link: paymentUrl ?? "",
       ...(partnerCode ? { partner_code: partnerCode } : {}),
     };
