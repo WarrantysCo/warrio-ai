@@ -11,6 +11,7 @@ import {
 import type { SalesAnalysis } from "@/app/lib/agents/sales/types";
 import { sendLeadToHubSpotDetailed } from "@/app/lib/integrations/hubspot";
 import { archiveNewLead } from "@/app/lib/leadArchive";
+import { cleanAttribution } from "@/app/lib/attribution";
 import { cleanChatId } from "@/app/lib/chats/store";
 import { saveContactConsent } from "@/app/lib/consent/store";
 import { saveLead } from "@/app/lib/integrations/leadStore";
@@ -166,8 +167,10 @@ export async function POST(request: Request) {
 
     // Credit the partner whose link or QR code brought this customer, if any.
     const partnerCode = await activePartnerCode(request).catch(() => "");
+    const attribution = cleanAttribution(getValue(values, "attribution"));
     const leadWithLink = {
       ...lead,
+      ...(attribution ? { attribution } : {}),
       payment_link: paymentUrl ?? "",
       ...(partnerCode ? { partner_code: partnerCode } : {}),
     };

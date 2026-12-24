@@ -1,5 +1,6 @@
 "use client";
 
+import { attributionPayload } from "@/app/lib/attributionClient";
 import { CONTACT_CONSENT_TEXT } from "@/app/data/consent";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -323,6 +324,7 @@ export default function Home() {
       formData.append("consent", String(customerDetails.consent));
       formData.append("contactConsent", String(customerDetails.contactConsent));
       formData.append("chatId", getChatId());
+      formData.append("attribution", attributionPayload());
 
       if (payLater) {
         formData.append("billLater", "true");

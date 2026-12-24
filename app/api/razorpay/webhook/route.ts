@@ -73,16 +73,30 @@ export async function POST(request: Request) {
         // amount in paise; fall back to the lead's plan price if it is missing.
         const paise = Number(payment.amount);
         let value = Number.isFinite(paise) && paise > 0 ? paise / 100 : 0;
-        if (!value) {
-          const lead = (await readLeads()).findLast(
-            (entry) => entry.lead_reference === leadReference
-          );
-          value = lead?.plan_price_inr ?? 0;
+        const lead = (await readLeads()).findLast(
+          (entry) => entry.lead_reference === leadReference
+        );
+        if (!value) value = lead?.plan_price_inr ?? 0;
+        // If the order carried the visitor's own Google Analytics id, use it so
+        // GA4 credits the sale to the channel that brought them (Google,
+        // ChatGPT, Facebook ...). Orders from before this change fall back to
+        // the lead reference, which GA4 shows as "unassigned".
+        const attribution = lead?.attribution;
+        const params: Record<string, string | number> = {
+          currency: "INR",
+          value,
+          transaction_id: paymentId,
+        };
+        if (attribution?.ga_session_id) {
+          params.session_id = attribution.ga_session_id;
+          params.engagement_time_msec = 1;
         }
+        if (attribution?.first.source) params.lead_source = attribution.first.source;
+        if (attribution?.first.medium) params.lead_medium = attribution.first.medium;
         await sendServerEvent(
           "purchase",
-          { currency: "INR", value, transaction_id: paymentId },
-          leadReference
+          params,
+          attribution?.ga_client_id || leadReference
         );
       }
     }
