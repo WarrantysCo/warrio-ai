@@ -192,6 +192,15 @@ export const guides: Guide[] = [
     categoryId: "tv",
     intro:
       "Extended warranty is worth it when a single repair after the brand warranty ends would likely cost more than the plan itself — which is usually true for appliances above roughly Rs 15,000 to 20,000, where compressor, motor, panel, or board repairs are expensive.",
+    video: {
+      youtubeId: "Ru1F-CtcfiU",
+      title: "Is extended warranty worth it for a TV, fridge or washing machine? | Warrantys.co",
+      description:
+        "A short explainer: extended warranty covers repair costs after the brand warranty ends, and you can buy it within 9 months of purchase.",
+      uploadDate: "2026-12-01",
+      transcript:
+        "Explains that an extended warranty covers repair costs after the brand warranty ends, that you can buy it within 9 months of purchase, and points to the Warrantys.co buyer guides for your price.",
+    },
     faqs: [
       {
         question: "Is extended warranty a waste of money?",
@@ -833,6 +842,630 @@ export const guides: Guide[] = [
         question: "Can I check my warranty end date for free first?",
         answer:
           "Yes. Upload your bill at warrantys.co/warranty-check to see your brand warranty end date and your plan price, with no obligation to buy.",
+      },
+    ],
+  },
+  {
+    slug: "microwave-oven-extended-warranty",
+    title: "Microwave and Oven Extended Warranty in India: Is It Worth It?",
+    metaDescription:
+      "What an extended warranty covers on a microwave or oven in India, what it costs by purchase price, and how long after buying you can get one.",
+    categoryId: "kitchen",
+    intro:
+      "Microwaves and ovens fail on parts that wear with daily use: the magnetron, heating element, door switch or control board. A Warrantys.co extended warranty covers these breakdowns for 1 to 3 years after the brand warranty, with cashless repair. Microwaves, ovens, hobs, hoods and chimneys share one price list, based on the purchase price on your invoice.",
+    video: {
+      youtubeId: "7Xxm4xqarcI",
+      title: "Microwave repair after warranty ends? Extended warranty explained (Hindi) | Warrantys.co",
+      description:
+        "A short Hindi explainer on what happens when a microwave stops heating or breaks after the brand warranty, and how a Warrantys.co extended warranty plan covers the repair.",
+      uploadDate: "2026-12-16",
+      transcript:
+        "In Hindi: asks what to do if your microwave suddenly stops heating or breaks, and explains that a Warrantys.co extended warranty plan covers the repair so you do not face a large repair bill.",
+    },
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a microwave or oven?",
+        answer:
+          "For a microwave or oven bought at Rs 10,000 or more, usually yes: a magnetron or board repair after the brand warranty can cost a large part of the price. A 1-year plan on a Rs 10,000 to Rs 20,000 microwave costs Rs 1,140.",
+      },
+      {
+        question: "How much does microwave or oven extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 570 / 700 / 950 for a device bought up to Rs 10,000; Rs 1,140 / 1,400 / 1,900 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,710 / 2,100 / 2,850 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,280 / 2,800 / 3,800 for a device bought at Rs 30,000 to Rs 40,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "What does it cover?",
+        answer:
+          "Manufacturing defects and electrical or mechanical breakdowns, repaired cashless with genuine parts by authorized technicians. Physical damage, liquid damage, theft, cosmetic damage and accessories such as turntables and trays are not covered.",
+      },
+      {
+        question: "How long after buying my microwave can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "chimney-hob-extended-warranty",
+    title: "Chimney and Hob Extended Warranty in India: Cost and Cover",
+    metaDescription:
+      "Extended warranty for kitchen chimneys, hobs and hoods in India: what it covers, what it costs by purchase price, and when you can buy it.",
+    categoryId: "kitchen",
+    intro:
+      "Kitchen chimneys, hobs and hoods run in oil, steam and heat, so motors, blowers and control panels can fail after the 1-year brand warranty. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. They sit in the same price list as microwaves and ovens, priced by the amount on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a kitchen chimney?",
+        answer:
+          "A chimney motor or board repair after the brand warranty can cost a large share of a Rs 10,000 to Rs 20,000 chimney. A 1-year plan on that price costs Rs 1,140.",
+      },
+      {
+        question: "How much does chimney or hob extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,140 / 1,400 / 1,900 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,710 / 2,100 / 2,850 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,280 / 2,800 / 3,800 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,850 / 3,500 / 4,750 for a device bought at Rs 40,000 to Rs 50,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Are filters and cleaning covered?",
+        answer:
+          "No. Consumables such as filters, along with cosmetic damage, physical damage, liquid damage and theft, are not covered. Breakdowns of the motor, blower or electronics are.",
+      },
+      {
+        question: "How long after buying my chimney can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "water-purifier-extended-warranty",
+    title: "Water Purifier Extended Warranty in India: Is It Worth It?",
+    metaDescription:
+      "What a water purifier extended warranty covers in India, what it costs by purchase price, and how long after buying you can get one.",
+    categoryId: "water-purifier",
+    intro:
+      "A water purifier runs a pump, valves and electronics every day, and a fault after the 1-year brand warranty can mean a costly service call. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. Water purifiers and vacuum cleaners share one price list, based on the purchase price on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a water purifier?",
+        answer:
+          "For a purifier bought at Rs 10,000 or more, usually yes: a pump, valve or board repair after the brand warranty can cost as much as a year or two of cover. A 1-year plan on a Rs 10,000 to Rs 20,000 purifier costs Rs 1,100.",
+      },
+      {
+        question: "How much does water purifier extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 550 / 675 / 880 for a device bought up to Rs 10,000; Rs 1,100 / 1,350 / 1,760 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,640 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for a device bought at Rs 30,000 to Rs 40,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Are filters and membranes covered?",
+        answer:
+          "No. Consumables such as filters, membranes and cartridges are not covered, nor are physical damage, liquid damage outside normal use, theft or cosmetic damage. Breakdowns of the pump, valves and electronics are covered.",
+      },
+      {
+        question: "How long after buying my water purifier can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "desktop-computer-extended-warranty",
+    title: "Desktop Computer Extended Warranty in India: Cost and Cover",
+    metaDescription:
+      "Extended warranty for desktop computers in India: what it covers, what it costs by purchase price, and how long after buying you can get one.",
+    categoryId: "desktop",
+    intro:
+      "A desktop computer can fail on its motherboard, power supply, hard disk or display after the brand warranty. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair and genuine parts. The price depends on the amount on your purchase invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a desktop computer?",
+        answer:
+          "For a desktop bought at Rs 30,000 or more, usually yes: a motherboard or power supply repair after the brand warranty can cost a large part of the price. A 1-year plan on a Rs 30,000 to Rs 40,000 desktop costs Rs 2,300.",
+      },
+      {
+        question: "How much does desktop extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,150 / 1,400 / 1,900 for a device bought at Rs 15,000 to Rs 20,000; Rs 1,725 / 2,100 / 2,850 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,300 / 2,800 / 3,800 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,875 / 3,500 / 4,750 for a device bought at Rs 40,000 to Rs 50,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "What is not covered on a desktop?",
+        answer:
+          "Physical damage, liquid damage, theft or loss, cosmetic damage such as scratches and dents, and consumables such as cables, batteries and accessories. Covered: manufacturing defects and electrical or mechanical breakdowns, repaired cashless with genuine parts.",
+      },
+      {
+        question: "How long after buying my desktop can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "printer-extended-warranty",
+    title: "Printer and Projector Extended Warranty in India: Cost and Cover",
+    metaDescription:
+      "Extended warranty for printers, projectors and scanners in India: what it covers, what it costs by purchase price, and when you can buy it.",
+    categoryId: "office-equipment",
+    intro:
+      "Printers, projectors and scanners have moving parts and electronics that fail after the 1-year brand warranty. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. They share one price list with other office equipment, priced by the amount on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a printer?",
+        answer:
+          "For a printer or projector bought at Rs 15,000 or more, usually yes: a mechanism, board or lamp-unit fault can cost a large part of the price. A 1-year plan on a Rs 15,000 to Rs 20,000 device costs Rs 1,600.",
+      },
+      {
+        question: "How much does printer or projector extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,200 / 1,620 / 1,920 for a device bought up to Rs 15,000; Rs 1,600 / 2,160 / 2,560 for a device bought at Rs 15,000 to Rs 20,000; Rs 2,400 / 3,240 / 3,840 for a device bought at Rs 20,000 to Rs 30,000; Rs 3,200 / 4,320 / 5,120 for a device bought at Rs 30,000 to Rs 40,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Are ink, toner and cartridges covered?",
+        answer:
+          "No. Consumables such as ink, toner, cartridges and cables are not covered, nor are physical damage, liquid damage, theft or cosmetic damage. Manufacturing defects and electrical or mechanical breakdowns are covered.",
+      },
+      {
+        question: "How long after buying my printer can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "home-theatre-speaker-extended-warranty",
+    title: "Home Theatre and Speaker Extended Warranty in India",
+    metaDescription:
+      "Extended warranty for home theatres, speakers and soundbars in India: what it covers, what it costs by purchase price, and when you can buy it.",
+    categoryId: "audio-gaming",
+    intro:
+      "Home theatres, soundbars and speakers can lose output or fail on amplifier boards and power supplies after the brand warranty. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. Audio systems and gaming consoles share one price list, based on the purchase price on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a home theatre?",
+        answer:
+          "For a home theatre or speaker system bought at Rs 15,000 or more, usually yes: amplifier and board repairs after the brand warranty can be costly. A 1-year plan on a Rs 15,000 to Rs 20,000 system costs Rs 1,100.",
+      },
+      {
+        question: "How much does home theatre extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 825 / 1,013 / 1,328 for a device bought up to Rs 15,000; Rs 1,100 / 1,350 / 1,770 for a device bought at Rs 15,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,655 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,540 for a device bought at Rs 30,000 to Rs 40,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "What is not covered on a home theatre?",
+        answer:
+          "Physical damage, liquid damage, theft or loss, cosmetic damage such as scratches and dents, and consumables such as remotes, batteries and cables. Covered: manufacturing defects and electrical or mechanical breakdowns, repaired cashless with genuine parts.",
+      },
+      {
+        question: "How long after buying my home theatre can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "gaming-console-extended-warranty",
+    title: "Gaming Console Extended Warranty in India: Is It Worth It?",
+    metaDescription:
+      "What an extended warranty covers on a gaming console in India, what it costs by purchase price, and how long after buying you can get one.",
+    categoryId: "audio-gaming",
+    intro:
+      "A gaming console runs hot for hours, so power, cooling and board faults can appear after the brand warranty. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. Consoles share a price list with audio systems, based on the purchase price on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a gaming console?",
+        answer:
+          "For a console bought at Rs 30,000 or more, usually yes: a power or board fault after the brand warranty can cost a large part of the price. A 1-year plan on a Rs 30,000 to Rs 40,000 console costs Rs 2,200.",
+      },
+      {
+        question: "How much does gaming console extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,650 / 2,025 / 2,655 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,540 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,425 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,310 for a device bought at Rs 50,000 to Rs 60,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "What is not covered on a gaming console?",
+        answer:
+          "Physical damage, liquid damage, theft or loss, cosmetic damage such as scratches and dents, and consumables such as batteries, cables and accessories. Covered: manufacturing defects and electrical or mechanical breakdowns, repaired cashless with genuine parts.",
+      },
+      {
+        question: "How long after buying my console can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "ups-inverter-extended-warranty",
+    title: "UPS and Inverter Extended Warranty in India: Cost and Cover",
+    metaDescription:
+      "Extended warranty for UPS units, inverters and generators in India: what it covers, what it costs by purchase price, and when you can buy it.",
+    categoryId: "ups-inverter",
+    intro:
+      "A UPS or inverter works every time the power goes, so its electronics and charging circuits take heavy use. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. The plan covers the unit without the battery, and the price depends on the amount on your invoice.",
+    faqs: [
+      {
+        question: "Is the battery covered?",
+        answer:
+          "No. The plan is for UPS, inverter and generator units without the battery, and batteries are consumables that are not covered.",
+      },
+      {
+        question: "How much does UPS or inverter extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,425 / 1,613 / 1,928 for a device bought up to Rs 15,000; Rs 1,900 / 2,150 / 2,570 for a device bought at Rs 15,000 to Rs 20,000; Rs 2,850 / 3,225 / 3,855 for a device bought at Rs 20,000 to Rs 30,000; Rs 3,800 / 4,300 / 5,140 for a device bought at Rs 30,000 to Rs 40,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is extended warranty worth it for an inverter?",
+        answer:
+          "For a unit bought at Rs 15,000 or more, a board or charging-circuit repair after the brand warranty can cost a large part of the price. A 1-year plan on a Rs 15,000 to Rs 20,000 unit costs Rs 1,900.",
+      },
+      {
+        question: "How long after buying my inverter can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "digital-camera-extended-warranty",
+    title: "Digital Camera Extended Warranty in India: Cost and Cover",
+    metaDescription:
+      "Extended warranty for digital cameras in India: what it covers, what it costs by purchase price, and how long after buying you can get one.",
+    categoryId: "digital-camera",
+    intro:
+      "A digital camera has a shutter, sensor and electronics that can fail after the 1-year brand warranty, and repairs are expensive. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. The price depends on the amount on your purchase invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a digital camera?",
+        answer:
+          "For a camera bought at Rs 30,000 or more, usually yes: a shutter or board repair after the brand warranty can cost a large part of the price. A 1-year plan on a Rs 30,000 to Rs 40,000 camera costs Rs 2,800.",
+      },
+      {
+        question: "How much does camera extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,050 / 1,275 / 1,500 for a device bought up to Rs 15,000; Rs 1,400 / 1,700 / 2,000 for a device bought at Rs 15,000 to Rs 20,000; Rs 2,100 / 2,550 / 3,000 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,800 / 3,400 / 4,000 for a device bought at Rs 30,000 to Rs 40,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "What is not covered on a camera?",
+        answer:
+          "Physical damage, liquid damage, theft or loss, cosmetic damage such as scratches and dents, and consumables such as batteries, memory cards and cables. Covered: manufacturing defects and electrical or mechanical breakdowns, repaired cashless with genuine parts.",
+      },
+      {
+        question: "How long after buying my camera can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "small-appliance-extended-warranty",
+    title: "Geyser, Air Purifier and Mixer Grinder Extended Warranty",
+    metaDescription:
+      "Extended warranty for geysers, air purifiers, mixer grinders and other small appliances in India: cost by purchase price and what is covered.",
+    categoryId: "small-appliance",
+    intro:
+      "Small appliances such as geysers, air purifiers, room heaters, coolers, mixer grinders, induction cooktops and juicers share one price list. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years after the brand warranty, with cashless repair. The price depends on the amount on your invoice, and even a Rs 5,000 appliance can be covered.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a geyser or air purifier?",
+        answer:
+          "Usually yes for geysers and air purifiers bought at Rs 5,000 or more, since heating elements, motors and boards fail with use. A 1-year plan on a Rs 5,000 to Rs 10,000 appliance costs Rs 550.",
+      },
+      {
+        question: "How much does small appliance extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 138 / 169 / 220 for a device bought up to Rs 2,500; Rs 275 / 338 / 440 for a device bought at Rs 2,500 to Rs 5,000; Rs 550 / 675 / 880 for a device bought at Rs 5,000 to Rs 10,000; Rs 1,100 / 1,350 / 1,760 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,640 for a device bought at Rs 20,000 to Rs 30,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "What is not covered?",
+        answer:
+          "Physical damage, liquid damage outside normal use, theft or loss, cosmetic damage, and consumables such as filters, blades and jars. Covered: manufacturing defects and electrical or mechanical breakdowns.",
+      },
+      {
+        question: "How long after buying my appliance can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "how-long-after-buying-can-you-get-extended-warranty",
+    title: "How Long After Buying Can You Get an Extended Warranty?",
+    metaDescription:
+      "You can buy an extended warranty up to 9 months (270 days) after the purchase invoice date. Here is how the timing works in India.",
+    categoryId: "tv",
+    intro:
+      "On Warrantys.co you can buy an extended warranty any time within 9 months (270 days) of the date on your purchase invoice, even while the brand warranty is still running. The plan then starts the day the brand warranty ends, so you do not lose any cover by buying early or a few months late.",
+    faqs: [
+      {
+        question: "What is the last day to buy an extended warranty?",
+        answer:
+          "270 days (9 months) after the purchase invoice date. After that the device is no longer eligible, and the plan cannot be bought.",
+      },
+      {
+        question: "When does the extended warranty start?",
+        answer:
+          "Right after the manufacturer's warranty ends. You will get an SMS or email about the start.",
+      },
+      {
+        question: "Is it better to buy at the time of purchase?",
+        answer:
+          "It is the simplest time, because you have the invoice in hand. But if you missed it, the 270-day window still lets you buy later.",
+      },
+      {
+        question: "What if I am past 9 months?",
+        answer:
+          "The device is not eligible for a new plan. Check the date on your invoice at warrantys.co/warranty-check before paying.",
+      },
+      {
+        question: "Can I get a refund if I change my mind?",
+        answer:
+          "Yes. There is a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "extended-warranty-refund-and-cancellation",
+    title: "Extended Warranty Refund: 7-Day Cancellation and No-Repair Refund",
+    metaDescription:
+      "How refunds work on a Warrantys.co extended warranty: the 7-day full refund window and the full refund when a device cannot be repaired.",
+    categoryId: "tv",
+    intro:
+      "There are two refund cases on a Warrantys.co extended warranty. First, you can cancel within 7 days of buying the plan for a full refund. Second, if a covered device cannot be repaired, you get a replacement or a full refund of the purchase value with no depreciation deduction.",
+    faqs: [
+      {
+        question: "Can I cancel my extended warranty after buying?",
+        answer:
+          "Yes, within 7 days of buying the plan, for a full refund.",
+      },
+      {
+        question: "What if I bought the plan before sending my bill?",
+        answer:
+          "Your plan starts after we check your bill. If the device is not eligible, you get a full refund.",
+      },
+      {
+        question: "What happens if my device cannot be repaired?",
+        answer:
+          "You get an equivalent replacement or a full refund of the purchase value, with no depreciation deduction.",
+      },
+      {
+        question: "How long does a refund take?",
+        answer:
+          "Refunds for 7-day cancellations are processed within 5 business days of your request, and refunds for an ineligible device within 10 business days once any required documents are received. Money goes back to the original payment method.",
+      },
+      {
+        question: "How do I ask for a refund?",
+        answer:
+          "Email business@warrantys.co with your order number, the product covered and the reason.",
+      },
+      {
+        question: "Is the plan transferable to someone else?",
+        answer:
+          "No. The plan is non-transferable.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "1-year-vs-3-year-extended-warranty",
+    title: "1-Year, 2-Year or 3-Year Extended Warranty: Which Should You Pick?",
+    metaDescription:
+      "How the cost per year changes across 1, 2 and 3-year extended warranty plans in India, with real price examples, and how to choose.",
+    categoryId: "tv",
+    intro:
+      "Longer plans cost more in total but less per year. For a TV bought at Rs 30,000 to Rs 40,000, a plan costs Rs 2,260 for 1 year, Rs 2,800 for 2 years and Rs 3,700 for 3 years. That is about Rs 2,260, Rs 1,400 and Rs 1,233 per year.",
+    faqs: [
+      {
+        question: "Which extended warranty plan is best?",
+        answer:
+          "If you plan to keep the device for 3 or more years, the 3-year plan has the lowest cost per year. If you may sell or replace it sooner, a 1-year plan costs less in total.",
+      },
+      {
+        question: "How is the price decided?",
+        answer:
+          "By the device category and the purchase price on your invoice, from our price list. The same list is used for everyone, and you see the exact price at warrantys.co/plans before paying.",
+      },
+      {
+        question: "Does a longer plan cover more things?",
+        answer:
+          "No. Cover is the same across 1, 2 and 3 years. Only the length changes.",
+      },
+      {
+        question: "Can I switch plans after buying?",
+        answer:
+          "You can cancel within 7 days for a full refund and buy another plan, within 9 months (270 days) of the purchase invoice date.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "refurbished-and-second-hand-extended-warranty",
+    title: "Can You Get an Extended Warranty on a Refurbished or Second-Hand Device?",
+    metaDescription:
+      "Extended warranty on refurbished or second-hand products in India: what is eligible, what is not, and why the plan is not transferable.",
+    categoryId: "tv",
+    intro:
+      "Warrantys.co extended warranty does not cover refurbished products. The device must be manufactured or legally imported into India, sold through official channels with an invoice and a manufacturer's warranty, and bought within the last 9 months. The plan is also non-transferable, so it cannot be passed to a new owner.",
+    faqs: [
+      {
+        question: "Can I buy an extended warranty for a refurbished device?",
+        answer:
+          "No. Refurbished products are not covered.",
+      },
+      {
+        question: "Can I buy one for a second-hand device?",
+        answer:
+          "No, because the device must be bought within 270 days with an invoice and a manufacturer's warranty, and the plan is non-transferable.",
+      },
+      {
+        question: "Can I transfer my plan if I sell the device?",
+        answer:
+          "No. The plan is non-transferable.",
+      },
+      {
+        question: "What does the device need to be eligible?",
+        answer:
+          "Sold through official channels in India with an invoice and manufacturer's warranty, from a supported brand, in working condition at a residential address, bought within the last 9 months.",
+      },
+      {
+        question: "Where can I check eligibility?",
+        answer:
+          "Upload or enter your bill at warrantys.co/warranty-check before paying. If a plan turns out not to be eligible, you get a full refund.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "documents-needed-for-extended-warranty",
+    title: "What Documents Do You Need to Buy an Extended Warranty?",
+    metaDescription:
+      "The details and documents needed to activate a Warrantys.co extended warranty: invoice, brand, model, serial number and warranty period.",
+    categoryId: "tv",
+    intro:
+      "To activate a Warrantys.co extended warranty you need your purchase invoice and your device details. You can also pay first and send the bill within 7 days. Your plan starts after we check your bill.",
+    faqs: [
+      {
+        question: "What details are needed to activate the plan?",
+        answer:
+          "The device brand, model, serial number, manufacturer's warranty period, invoice number and date, and a copy of the purchase invoice.",
+      },
+      {
+        question: "Why do you need my invoice?",
+        answer:
+          "It proves the purchase date and price, which decide eligibility and the plan price. Thermal-paper invoices fade, so a digital copy helps.",
+      },
+      {
+        question: "Can I pay before sending my bill?",
+        answer:
+          "Yes. Choose pay now and send the bill within 7 days. If the device is not eligible, you get a full refund.",
+      },
+      {
+        question: "What if I lose my invoice later?",
+        answer:
+          "Once your plan is activated we keep the details, so you do not need to find the paper invoice again to raise a claim.",
+      },
+      {
+        question: "Where do I send my details?",
+        answer:
+          "Use the activation link we send by SMS or email, or the form at warrantys.co/warranty-check.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
       },
     ],
   },
