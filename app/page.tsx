@@ -9,6 +9,7 @@ import GetPlanBox, { FIND_PRICE_EVENT } from "./components/GetPlanBox";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import PriceCompare from "./components/PriceCompare";
+import PopularGuides from "./components/PopularGuides";
 import ReviewsSection from "./components/ReviewsSection";
 import TrustSection from "./components/TrustSection";
 
@@ -728,6 +729,10 @@ export default function Home() {
       </section>
 
       <TrustSection />
+
+      <div className="mx-auto max-w-7xl px-6 pb-10">
+        <PopularGuides />
+      </div>
 
       <ReviewsSection />
 

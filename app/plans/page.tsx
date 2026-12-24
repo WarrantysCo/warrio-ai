@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import PageShell from "@/app/components/PageShell";
+import PopularGuides from "@/app/components/PopularGuides";
 import PriceCompare, { PriceCompareGrid } from "@/app/components/PriceCompare";
 import { bandDevices, isBandDevice } from "@/app/data/bandPages";
 import { priceCategories } from "@/app/data/priceList";
@@ -158,6 +159,7 @@ export default function PlansPage() {
           Upload my bill →
         </Link>
       </div>
+      <PopularGuides />
     </PageShell>
   );
 }
