@@ -46,7 +46,12 @@ function deviceName(lead: LeadRow) {
 }
 
 function dealDescription(
-  lead: LeadRow & { payment_link: string; partner_code?: string; attribution?: Attribution }
+  lead: LeadRow & {
+    payment_link: string;
+    partner_code?: string;
+    attribution?: Attribution;
+    heard_from?: string;
+  }
 ) {
   return [
     `Lead reference: ${lead.lead_reference}`,
@@ -60,6 +65,7 @@ function dealDescription(
     `Days since purchase: ${lead.days_since_purchase ?? "unknown"}`,
     `Invoice: ${lead.invoice_ok ? "read OK" : "not checked"}${lead.invoice_number ? ` (${lead.invoice_number}, ${lead.seller ?? ""})` : ""}`,
     `Payment link: ${lead.payment_link || "none (WhatsApp fallback)"}`,
+    lead.heard_from ? `CUSTOMER SAYS THEY HEARD ABOUT US FROM: ${lead.heard_from}` : "",
     lead.attribution
       ? `HOW THEY FOUND US: ${describeTouch(lead.attribution.first)}${
           lead.attribution.last.source && lead.attribution.last.at !== lead.attribution.first.at

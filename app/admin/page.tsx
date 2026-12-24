@@ -177,6 +177,7 @@ export default async function AdminHomePage() {
                         {lead.attribution?.first.source
                           ? [lead.attribution.first.source, lead.attribution.first.medium].filter(Boolean).join(" / ")
                           : "not recorded"}
+                        {lead.heard_from ? ` · Says: ${lead.heard_from}` : ""}
                       </div>
                     </div>
                     <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${stage.tone}`}>

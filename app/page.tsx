@@ -40,6 +40,7 @@ type CustomerDetails = {
   purchaseDate: string;
   consent: boolean;
   contactConsent: boolean;
+  heardFrom: string;
 };
 
 const emptyCustomerDetails: CustomerDetails = {
@@ -52,6 +53,7 @@ const emptyCustomerDetails: CustomerDetails = {
   purchaseDate: "",
   consent: false,
   contactConsent: false,
+  heardFrom: "",
 };
 
 // Product cards shown on the home page; every other category in the price
@@ -325,6 +327,7 @@ export default function Home() {
       formData.append("contactConsent", String(customerDetails.contactConsent));
       formData.append("chatId", getChatId());
       formData.append("attribution", attributionPayload());
+      formData.append("heardFrom", customerDetails.heardFrom);
 
       if (payLater) {
         formData.append("billLater", "true");
@@ -1099,6 +1102,18 @@ export default function Home() {
                       <input aria-label="Mobile number" type="tel" inputMode="numeric" placeholder="Mobile number" value={customerDetails.mobile} onChange={(event) => updateCustomerDetail("mobile", event.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-blue-500" />
                       <input aria-label="Full name" placeholder="Full name" value={customerDetails.fullName} onChange={(event) => updateCustomerDetail("fullName", event.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-blue-500" />
                       <input aria-label="Email" type="email" placeholder="Email (optional)" value={customerDetails.email} onChange={(event) => updateCustomerDetail("email", event.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-blue-500 sm:col-span-2" />
+                      <select aria-label="How did you hear about us?" value={customerDetails.heardFrom} onChange={(event) => updateCustomerDetail("heardFrom", event.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-700 outline-none focus:border-blue-500 sm:col-span-2">
+                        <option value="">How did you hear about us? (optional)</option>
+                        <option value="Google search">Google search</option>
+                        <option value="Facebook or Instagram">Facebook or Instagram</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="ChatGPT or other AI">ChatGPT or other AI</option>
+                        <option value="Friend or family">Friend or family</option>
+                        <option value="WhatsApp message">WhatsApp message</option>
+                        <option value="Shop or partner">Shop or partner</option>
+                        <option value="Amazon">Amazon</option>
+                        <option value="Other">Other</option>
+                      </select>
                     </div>
                     <p className="rounded-xl border border-slate-200 bg-white p-3 text-xs leading-5 text-slate-600">
                       Your plan starts after we check your bill. Please send it
@@ -1141,6 +1156,19 @@ export default function Home() {
                       </button>
                       <span className="ml-2">{invoiceFile ? invoiceFile.name : "(optional, you can send it later)"}</span>
                     </div>
+
+                    <select aria-label="How did you hear about us?" value={customerDetails.heardFrom} onChange={(event) => updateCustomerDetail("heardFrom", event.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-700 outline-none focus:border-blue-500 w-full">
+                        <option value="">How did you hear about us? (optional)</option>
+                        <option value="Google search">Google search</option>
+                        <option value="Facebook or Instagram">Facebook or Instagram</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="ChatGPT or other AI">ChatGPT or other AI</option>
+                        <option value="Friend or family">Friend or family</option>
+                        <option value="WhatsApp message">WhatsApp message</option>
+                        <option value="Shop or partner">Shop or partner</option>
+                        <option value="Amazon">Amazon</option>
+                        <option value="Other">Other</option>
+                      </select>
 
                     <label className="flex gap-3 text-sm leading-6 text-slate-700">
                       <input type="checkbox" checked={customerDetails.consent} onChange={(event) => updateCustomerDetail("consent", event.target.checked)} className="mt-1" />

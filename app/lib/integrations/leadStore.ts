@@ -19,6 +19,8 @@ export type StoredLead = LeadRow & {
   partner_code?: string;
   // How the customer found us (Google, Facebook ...), see app/lib/attribution.ts.
   attribution?: Attribution;
+  // What the customer said when asked "How did you hear about us?".
+  heard_from?: string;
 };
 
 export function leadsFile() {
