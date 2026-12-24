@@ -1,5 +1,6 @@
 "use client";
 
+import { attributionPayload } from "@/app/lib/attributionClient";
 import { CONTACT_CONSENT_TEXT } from "@/app/data/consent";
 import { useRef, useState, type FormEvent } from "react";
 
@@ -192,6 +193,7 @@ export default function WarrantyCheck({ categories }: { categories: Category[] }
       body.set("consent", "true");
       body.set("question", `Came from the Free Bill Locker (${saved.reference}).`);
       body.set("invoice", file);
+      body.set("attribution", attributionPayload());
       const response = await fetch("/api/leads", { method: "POST", body });
       const data = await response.json().catch(() => ({}));
       if (data?.success && data.paymentUrl) {

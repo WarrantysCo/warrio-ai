@@ -4,6 +4,7 @@ import GoogleAnalytics from "./components/GoogleAnalytics";
 import GoogleCustomerReviewsBadge from "./components/GoogleCustomerReviewsBadge";
 import PartnerTracker from "./components/PartnerTracker";
 import AiReferralTracker from "./components/AiReferralTracker";
+import AttributionTracker from "./components/AttributionTracker";
 import { contact } from "./data/contact";
 import WhatsAppButton from "./components/WhatsAppButton";
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <GoogleAnalytics />
         <PartnerTracker />
         <AiReferralTracker />
+        <AttributionTracker />
         <GoogleCustomerReviewsBadge />
         <WhatsAppButton />
       </body>

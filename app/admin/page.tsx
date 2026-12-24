@@ -173,6 +173,10 @@ export default async function AdminHomePage() {
                       <div className="font-semibold">{lead.name || "No name"}</div>
                       <div className="text-xs text-slate-500">
                         {lead.recommended_plan} · ₹{lead.plan_price_inr.toLocaleString("en-IN")} · {indiaTime(lead.date)}
+                        {" · Came from: "}
+                        {lead.attribution?.first.source
+                          ? [lead.attribution.first.source, lead.attribution.first.medium].filter(Boolean).join(" / ")
+                          : "not recorded"}
                       </div>
                     </div>
                     <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${stage.tone}`}>

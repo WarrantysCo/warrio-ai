@@ -1,5 +1,7 @@
 import "server-only";
 
+import type { Attribution } from "@/app/lib/attribution";
+
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -12,7 +14,12 @@ import type { LeadRow } from "./n8n";
 // every deploy and a lead saved there was lost. LEADS_FILE overrides it.
 
 // partner_code: the approved partner whose link or QR code brought the customer.
-export type StoredLead = LeadRow & { payment_link: string; partner_code?: string };
+export type StoredLead = LeadRow & {
+  payment_link: string;
+  partner_code?: string;
+  // How the customer found us (Google, Facebook ...), see app/lib/attribution.ts.
+  attribution?: Attribution;
+};
 
 export function leadsFile() {
   return (

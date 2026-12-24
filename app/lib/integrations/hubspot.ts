@@ -1,5 +1,7 @@
 import "server-only";
 
+import { describeTouch, type Attribution } from "@/app/lib/attribution";
+
 import type { LeadRow } from "@/app/lib/integrations/n8n";
 import { reportProblem } from "@/app/lib/monitoring/problems";
 
@@ -43,7 +45,9 @@ function deviceName(lead: LeadRow) {
   return [lead.brand, lead.model].filter(Boolean).join(" ") || lead.product_category;
 }
 
-function dealDescription(lead: LeadRow & { payment_link: string; partner_code?: string }) {
+function dealDescription(
+  lead: LeadRow & { payment_link: string; partner_code?: string; attribution?: Attribution }
+) {
   return [
     `Lead reference: ${lead.lead_reference}`,
     `Status: ${lead.status}`,
@@ -56,6 +60,13 @@ function dealDescription(lead: LeadRow & { payment_link: string; partner_code?: 
     `Days since purchase: ${lead.days_since_purchase ?? "unknown"}`,
     `Invoice: ${lead.invoice_ok ? "read OK" : "not checked"}${lead.invoice_number ? ` (${lead.invoice_number}, ${lead.seller ?? ""})` : ""}`,
     `Payment link: ${lead.payment_link || "none (WhatsApp fallback)"}`,
+    lead.attribution
+      ? `HOW THEY FOUND US: ${describeTouch(lead.attribution.first)}${
+          lead.attribution.last.source && lead.attribution.last.at !== lead.attribution.first.at
+            ? ` | Latest visit: ${describeTouch(lead.attribution.last)}`
+            : ""
+        }${lead.attribution.first.referrer ? ` | Referrer: ${lead.attribution.first.referrer}` : ""}`
+      : "",
     lead.partner_code ? `Partner code: ${lead.partner_code} (partner commission applies)` : "",
     lead.question ? `Customer question: ${lead.question}` : "",
     lead.notes_for_team ? `Notes for team: ${lead.notes_for_team}` : "",
