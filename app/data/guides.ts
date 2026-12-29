@@ -21,6 +21,10 @@ export type Guide = {
   intro: string;
   faqs: { question: string; answer: string }[];
   video?: GuideVideo;
+  // Show the 1/2/3-year price table for categoryId on the page.
+  priceTable?: boolean;
+  // ISO date the page facts were last checked (shown as "Last updated").
+  updated?: string;
 };
 
 export const guides: Guide[] = [
@@ -74,6 +78,8 @@ export const guides: Guide[] = [
     title: "Refrigerator Extended Warranty in India: Price & Coverage",
     metaDescription:
       "What a refrigerator extended warranty covers, real price examples by fridge price band, and how long after purchase you can buy one in India.",
+    priceTable: true,
+    updated: "2026-12-29",
     categoryId: "refrigerator",
     intro:
       "A refrigerator runs every day of the year, so a compressor or cooling-system fault after the brand warranty ends is one of the more expensive home-appliance repairs. Extended warranty covers this for 1 to 3 years after the standard 1-year brand cover.",
@@ -269,6 +275,8 @@ export const guides: Guide[] = [
     title: "Samsung TV Extended Warranty in India: Price & Coverage",
     metaDescription:
       "Extended warranty cost and coverage for Samsung TVs in India, with real price examples and the purchase window for buying after the brand warranty.",
+    priceTable: true,
+    updated: "2026-12-29",
     categoryId: "tv",
     intro:
       "Samsung TVs carry a 1-year manufacturer warranty on most models. Extended warranty on Warrantys.co picks up after that and covers panel, board, and other electrical/mechanical breakdowns for 1 to 3 more years — pricing is based on the TV's purchase price, not the brand.",
@@ -276,7 +284,7 @@ export const guides: Guide[] = [
       {
         question: "Is extended warranty worth it for a Samsung TV?",
         answer:
-          "For Samsung TVs above roughly Rs 30,000, yes — panel and main-board repairs are the most common and most expensive Samsung TV repairs after the brand warranty ends. A Rs 30,000 to 40,000 Samsung TV's 1-year plan costs Rs 2,260.",
+          "For Samsung TVs above roughly Rs 30,000, yes — a panel or main-board repair after the brand warranty ends can cost as much as a year or more of cover. A Rs 30,000 to 40,000 Samsung TV's 1-year plan costs Rs 2,260.",
       },
       {
         question: "How much does extended warranty cost for a Samsung TV?",
@@ -800,6 +808,8 @@ export const guides: Guide[] = [
     title: "Dishwasher Extended Warranty in India: Is It Worth It?",
     metaDescription:
       "What a dishwasher extended warranty covers in India, what it costs by purchase price, and how long after buying you can get one.",
+    priceTable: true,
+    updated: "2026-12-29",
     categoryId: "washing-machine",
     intro:
       "A dishwasher works with water, heat and a pump every day, so a motor, pump or control-board fault after the 1-year brand warranty can be expensive. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. Dishwashers use the same price bands as washing machines, based on the purchase price on your invoice.",
@@ -1461,6 +1471,522 @@ export const guides: Guide[] = [
         question: "Where do I send my details?",
         answer:
           "Use the activation link we send by SMS or email, or the form at warrantys.co/warranty-check.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "panasonic-tv-extended-warranty",
+    title: "Panasonic TV Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for Panasonic TVs in India, with real price examples and the purchase window for buying after the brand warranty.",
+    categoryId: "tv",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Panasonic TVs usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers panel, board and other electrical or mechanical breakdowns for 1 to 3 more years with cashless repair. The price depends on the TV's purchase price, not the brand.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a Panasonic TV?",
+        answer:
+          "For a Panasonic TV bought at Rs 30,000 or more, usually yes: a panel or main-board repair after the brand warranty can cost as much as a year or more of cover. A 1-year plan on a Rs 30,000 to Rs 40,000 TV costs Rs 2,260.",
+      },
+      {
+        question: "How much does Panasonic TV extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,695 / 2,100 / 2,775 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,260 / 2,800 / 3,700 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,825 / 3,500 / 4,625 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,390 / 4,200 / 5,550 for a device bought at Rs 50,000 to Rs 60,000; Rs 5,650 / 7,000 / 9,250 for a device bought at Rs 70,000 to Rs 100,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is Panasonic TV covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my Panasonic TV can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "tcl-tv-extended-warranty",
+    title: "TCL TV Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for TCL TVs in India, with real price examples and the purchase window for buying after the brand warranty.",
+    categoryId: "tv",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "TCL TVs usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers panel, board and other electrical or mechanical breakdowns for 1 to 3 more years with cashless repair. The price depends on the TV's purchase price, not the brand.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a TCL TV?",
+        answer:
+          "For a TCL TV bought at Rs 30,000 or more, usually yes: a panel or main-board repair after the brand warranty can cost as much as a year or more of cover. A 1-year plan on a Rs 30,000 to Rs 40,000 TV costs Rs 2,260.",
+      },
+      {
+        question: "How much does TCL TV extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,695 / 2,100 / 2,775 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,260 / 2,800 / 3,700 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,825 / 3,500 / 4,625 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,390 / 4,200 / 5,550 for a device bought at Rs 50,000 to Rs 60,000; Rs 5,650 / 7,000 / 9,250 for a device bought at Rs 70,000 to Rs 100,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is TCL TV covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my TCL TV can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "hisense-tv-extended-warranty",
+    title: "Hisense TV Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for Hisense TVs in India, with real price examples and the purchase window for buying after the brand warranty.",
+    categoryId: "tv",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Hisense TVs usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers panel, board and other electrical or mechanical breakdowns for 1 to 3 more years with cashless repair. The price depends on the TV's purchase price, not the brand.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a Hisense TV?",
+        answer:
+          "For a Hisense TV bought at Rs 30,000 or more, usually yes: a panel or main-board repair after the brand warranty can cost as much as a year or more of cover. A 1-year plan on a Rs 30,000 to Rs 40,000 TV costs Rs 2,260.",
+      },
+      {
+        question: "How much does Hisense TV extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,695 / 2,100 / 2,775 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,260 / 2,800 / 3,700 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,825 / 3,500 / 4,625 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,390 / 4,200 / 5,550 for a device bought at Rs 50,000 to Rs 60,000; Rs 5,650 / 7,000 / 9,250 for a device bought at Rs 70,000 to Rs 100,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is Hisense TV covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my Hisense TV can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "oled-4k-tv-extended-warranty",
+    title: "OLED and 4K TV Extended Warranty in India: Cost for Premium TVs",
+    metaDescription:
+      "Extended warranty cost for premium OLED, QLED and 4K TVs in India, by purchase price from Rs 70,000 to Rs 3 lakh, and what is covered.",
+    categoryId: "tv",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Premium TVs have the costliest panels, so a repair after the 1-year brand warranty can run into tens of thousands of rupees. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. Premium TVs use the same price list as other TVs, priced by the amount on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for an OLED or 4K TV?",
+        answer:
+          "For a TV bought at Rs 70,000 or more, usually yes, because panel and board repairs are expensive. A 1-year plan on a Rs 70,000 to Rs 100,000 TV costs Rs 5,650.",
+      },
+      {
+        question: "How much does extended warranty cost for a premium TV?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 5,650 / 7,000 / 9,250 for a device bought at Rs 70,000 to Rs 100,000; Rs 8,475 / 10,500 / 13,875 for a device bought at Rs 100,000 to Rs 150,000; Rs 11,300 / 14,000 / 18,500 for a device bought at Rs 150,000 to Rs 200,000; Rs 16,950 / 21,000 / 27,750 for a device bought at Rs 200,000 to Rs 300,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is a cracked screen covered?",
+        answer:
+          "A screen that fails on its own through a manufacturing or electrical fault is covered. A screen broken by impact is physical damage and is not covered. Liquid damage and theft are also not covered.",
+      },
+      {
+        question: "How long after buying my TV can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "whirlpool-fridge-extended-warranty",
+    title: "Whirlpool Refrigerator Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for Whirlpool refrigerators in India, with real price examples by purchase price and the buying window.",
+    categoryId: "refrigerator",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Whirlpool refrigerators usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers compressor, cooling-system and electrical breakdowns for 1 to 3 more years with cashless repair. The price depends on the fridge's purchase price, not the brand.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a Whirlpool fridge?",
+        answer:
+          "For a Whirlpool fridge bought at Rs 20,000 or more, usually yes: a compressor or cooling fault after the brand warranty is one of the costlier home-appliance repairs. A 1-year plan on a Rs 20,000 to Rs 30,000 fridge costs Rs 1,650.",
+      },
+      {
+        question: "How much does Whirlpool fridge extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,100 / 1,350 / 1,760 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,640 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,400 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,280 for a device bought at Rs 50,000 to Rs 60,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is Whirlpool refrigerator covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my fridge can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "godrej-fridge-extended-warranty",
+    title: "Godrej Refrigerator Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for Godrej refrigerators in India, with real price examples by purchase price and the buying window.",
+    categoryId: "refrigerator",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Godrej refrigerators usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers compressor, cooling-system and electrical breakdowns for 1 to 3 more years with cashless repair. The price depends on the fridge's purchase price, not the brand.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a Godrej fridge?",
+        answer:
+          "For a Godrej fridge bought at Rs 20,000 or more, usually yes: a compressor or cooling fault after the brand warranty is one of the costlier home-appliance repairs. A 1-year plan on a Rs 20,000 to Rs 30,000 fridge costs Rs 1,650.",
+      },
+      {
+        question: "How much does Godrej fridge extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,100 / 1,350 / 1,760 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,640 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,400 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,280 for a device bought at Rs 50,000 to Rs 60,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is Godrej refrigerator covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my fridge can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "haier-fridge-extended-warranty",
+    title: "Haier Refrigerator Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for Haier refrigerators in India, with real price examples by purchase price and the buying window.",
+    categoryId: "refrigerator",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Haier refrigerators usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers compressor, cooling-system and electrical breakdowns for 1 to 3 more years with cashless repair. The price depends on the fridge's purchase price, not the brand.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a Haier fridge?",
+        answer:
+          "For a Haier fridge bought at Rs 20,000 or more, usually yes: a compressor or cooling fault after the brand warranty is one of the costlier home-appliance repairs. A 1-year plan on a Rs 20,000 to Rs 30,000 fridge costs Rs 1,650.",
+      },
+      {
+        question: "How much does Haier fridge extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,100 / 1,350 / 1,760 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,640 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,400 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,280 for a device bought at Rs 50,000 to Rs 60,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is Haier refrigerator covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my fridge can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "side-by-side-fridge-extended-warranty",
+    title: "Side-by-Side and French Door Fridge Extended Warranty in India",
+    metaDescription:
+      "Extended warranty cost for side-by-side and French door refrigerators in India, by purchase price from Rs 50,000 to Rs 2 lakh, and what is covered.",
+    categoryId: "refrigerator",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Large side-by-side and French door fridges have bigger compressors, more sensors and more electronics, so repairs after the brand warranty can be costly. A Warrantys.co extended warranty covers breakdowns for 1 to 3 more years with cashless repair. They use the fridge price list, priced by the amount on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a side-by-side fridge?",
+        answer:
+          "For a fridge bought at Rs 50,000 or more, usually yes. A 1-year plan on a Rs 50,000 to Rs 60,000 fridge costs Rs 3,300.",
+      },
+      {
+        question: "How much does extended warranty cost for a premium fridge?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 3,300 / 4,050 / 5,280 for a device bought at Rs 50,000 to Rs 60,000; Rs 3,850 / 4,725 / 6,160 for a device bought at Rs 60,000 to Rs 70,000; Rs 5,500 / 6,750 / 8,800 for a device bought at Rs 70,000 to Rs 100,000; Rs 8,250 / 10,125 / 13,200 for a device bought at Rs 100,000 to Rs 150,000; Rs 11,000 / 13,500 / 17,600 for a device bought at Rs 150,000 to Rs 200,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "What is not covered on a refrigerator?",
+        answer:
+          "Physical damage, liquid damage, theft or loss, cosmetic damage such as scratches and dents, and consumables such as water filters and accessories. Covered: manufacturing defects and electrical or mechanical breakdowns, repaired cashless with genuine parts.",
+      },
+      {
+        question: "How long after buying my fridge can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "ifb-washing-machine-extended-warranty",
+    title: "IFB Washing Machine Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for IFB washing machines in India, with real price examples by purchase price and the buying window.",
+    categoryId: "washing-machine",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "IFB washing machines usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers motor, drum, control-board and other electrical or mechanical breakdowns for 1 to 3 more years with cashless repair. The price depends on the machine's purchase price, not the brand.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a IFB washing machine?",
+        answer:
+          "For a machine bought at Rs 20,000 or more, usually yes: a motor or board repair after the brand warranty can cost a large part of the price. A 1-year plan on a Rs 20,000 to Rs 30,000 machine costs Rs 1,650.",
+      },
+      {
+        question: "How much does IFB washing machine extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,100 / 1,350 / 1,760 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,640 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,400 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,280 for a device bought at Rs 50,000 to Rs 60,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is IFB washing machine covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my washing machine can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "bosch-washing-machine-extended-warranty",
+    title: "Bosch Washing Machine Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for Bosch washing machines in India, with real price examples by purchase price and the buying window.",
+    categoryId: "washing-machine",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Bosch washing machines usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers motor, drum, control-board and other electrical or mechanical breakdowns for 1 to 3 more years with cashless repair. The price depends on the machine's purchase price, not the brand.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a Bosch washing machine?",
+        answer:
+          "For a machine bought at Rs 20,000 or more, usually yes: a motor or board repair after the brand warranty can cost a large part of the price. A 1-year plan on a Rs 20,000 to Rs 30,000 machine costs Rs 1,650.",
+      },
+      {
+        question: "How much does Bosch washing machine extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,100 / 1,350 / 1,760 for a device bought at Rs 10,000 to Rs 20,000; Rs 1,650 / 2,025 / 2,640 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,400 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,280 for a device bought at Rs 50,000 to Rs 60,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is Bosch washing machine covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my washing machine can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "how-much-does-dishwasher-extended-warranty-cost",
+    title: "How Much Does Dishwasher Extended Warranty Cost in India?",
+    metaDescription:
+      "Dishwasher extended warranty prices in India by purchase price: 1, 2 and 3-year plans from Rs 1,650 to over Rs 5,000, with real examples.",
+    categoryId: "washing-machine",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Dishwashers use the same price list as washing machines. The price depends on what you paid for the dishwasher, not the brand. For a dishwasher bought at Rs 30,000 to Rs 40,000, a plan costs Rs 2,200 for 1 year, Rs 2,700 for 2 years and Rs 3,520 for 3 years.",
+    faqs: [
+      {
+        question: "How much does dishwasher extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 1,650 / 2,025 / 2,640 for a device bought at Rs 20,000 to Rs 30,000; Rs 2,200 / 2,700 / 3,520 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,400 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,280 for a device bought at Rs 50,000 to Rs 60,000; Rs 3,850 / 4,725 / 6,160 for a device bought at Rs 60,000 to Rs 70,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Does the price depend on the dishwasher brand?",
+        answer:
+          "No. It depends on the purchase price on your invoice, from our price list. The same invoice price gives the same plan price.",
+      },
+      {
+        question: "What does a dishwasher plan cover?",
+        answer:
+          "Manufacturing defects and electrical or mechanical breakdowns, such as the pump, motor, heating element and control board, repaired cashless with genuine parts. Physical damage, liquid damage outside normal use, theft, cosmetic damage and consumables such as filters are not covered.",
+      },
+      {
+        question: "How long after buying my dishwasher can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
+      },
+      {
+        question: "How fast are claims handled, and where does the service work?",
+        answer:
+          "We contact you within 24 hours of your claim. Claims are settled within 7 days once your documents are complete. Service is available across India.",
+      },
+    ],
+  },
+  {
+    slug: "bosch-dishwasher-extended-warranty",
+    title: "Bosch Dishwasher Extended Warranty in India: Price and Coverage",
+    metaDescription:
+      "Extended warranty cost and coverage for Bosch dishwashers in India, with real price examples by purchase price and the buying window.",
+    categoryId: "washing-machine",
+    priceTable: true,
+    updated: "2026-12-29",
+    intro:
+      "Bosch dishwashers usually carry a 1-year brand warranty. A Warrantys.co extended warranty starts after it and covers pump, motor, heating and control-board breakdowns for 1 to 3 more years with cashless repair. Dishwashers use the same price list as washing machines, priced by the amount on your invoice.",
+    faqs: [
+      {
+        question: "Is extended warranty worth it for a Bosch dishwasher?",
+        answer:
+          "For a dishwasher bought at Rs 30,000 or more, usually yes: a pump or board repair after the brand warranty can cost as much as a year or more of cover. A 1-year plan on a Rs 30,000 to Rs 40,000 dishwasher costs Rs 2,200.",
+      },
+      {
+        question: "How much does Bosch dishwasher extended warranty cost?",
+        answer:
+          "For 1 / 2 / 3 years: Rs 2,200 / 2,700 / 3,520 for a device bought at Rs 30,000 to Rs 40,000; Rs 2,750 / 3,375 / 4,400 for a device bought at Rs 40,000 to Rs 50,000; Rs 3,300 / 4,050 / 5,280 for a device bought at Rs 50,000 to Rs 60,000; Rs 3,850 / 4,725 / 6,160 for a device bought at Rs 60,000 to Rs 70,000; Rs 5,500 / 6,750 / 8,800 for a device bought at Rs 70,000 to Rs 100,000. Your exact price is at warrantys.co/plans.",
+      },
+      {
+        question: "Is Bosch covered?",
+        answer:
+          "Warrantys.co covers 800+ brands, and the list keeps growing. Check your bill at warrantys.co/warranty-check before paying. If your brand is not listed, email business@warrantys.co and we will look at adding it.",
+      },
+      {
+        question: "How long after buying my dishwasher can I get an extended warranty?",
+        answer:
+          "Within 9 months (270 days) of the purchase invoice date, even while the brand warranty is still running. The plan starts when the brand warranty ends.",
+      },
+      {
+        question: "What if it cannot be repaired?",
+        answer:
+          "You get a replacement or a full refund with no depreciation deduction. You also have a 7-day full refund window after buying the plan.",
       },
       {
         question: "How fast are claims handled, and where does the service work?",
