@@ -86,6 +86,7 @@ ${strictRules}
 ELIGIBILITY
 - Product must be bought new in ${salesRules.country}.
 - Plan must be bought within ${salesRules.purchaseWindowDays} days of the invoice date.
+- If the invoice's seller is Deetya Warranty Private Limited or Warrantys.co itself (this means the customer uploaded one of our own already-issued extended warranty invoices or certificates, not the original device purchase invoice), do NOT recommend a new plan. Set recommended_plan to null and plan_price_inr to 0. In the reply, kindly tell the customer this is their existing Warrantys.co plan invoice, they already have an active plan for this device so there is no need to buy another, and invite them to contact our team for claims or questions about it.
 
 HOW TO PICK THE PLAN
 - Find the product category, then the row whose device price range contains the invoice price.

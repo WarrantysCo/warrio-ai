@@ -136,6 +136,14 @@ const MIN_REPLY_MS = 6_000;
 const NOT_INVOICE_REPLY =
   "Hi! I could not read the device details from this file. Please upload a clear photo or PDF of the full purchase invoice, and I will suggest the right plan for you.";
 
+// Matches our own invoices/certificates (e.g. "DEETYA WARRANTY PRIVATE LIMITED
+// (Warrantys.co)"), as opposed to the customer's original device purchase
+// invoice from a retailer.
+const OWN_SELLER_PATTERN = /deetya warranty|warrantys\.co/i;
+
+const OWN_INVOICE_REPLY =
+  "Hi! This looks like your Warrantys.co extended warranty invoice, not a new device purchase invoice — you already have an active plan for this device, so there's no need to buy another. If you need help with a claim or have questions about your existing plan, just let me know and our team will assist you.";
+
 export async function analyzeInvoice(input: {
   message: string;
   customerName?: string;
@@ -184,6 +192,25 @@ export async function analyzeInvoice(input: {
     { totalBudgetMs: Math.max(deadline - REPLY_RESERVE_MS - Date.now(), 5_000) });
 
     const extraction = parseExtraction(extracted.response.text());
+
+    if (extraction.isInvoice && OWN_SELLER_PATTERN.test(extraction.invoice.seller ?? "")) {
+      const analysis: SalesAnalysis = {
+        is_invoice: true,
+        invoice: extraction.invoice,
+        eligibility_status: "ineligible",
+        eligibility_message:
+          "Customer uploaded their own existing Warrantys.co warranty invoice/certificate, not a new device purchase invoice.",
+        days_since_purchase: null,
+        recommended_plan_id: null,
+        recommended_plan: null,
+        plan_price_inr: null,
+        plan_options: [],
+        notes_for_team: extraction.aiNotes,
+        reply: OWN_INVOICE_REPLY,
+      };
+      return { success: true, agent: "sales", message: OWN_INVOICE_REPLY, analysis };
+    }
+
     const decision = decideSale(extraction.invoice, now);
     const { team_notes: teamNotes, ...decisionFields } = decision;
     const notes = [extraction.aiNotes, ...teamNotes].filter(Boolean).join(" ");
