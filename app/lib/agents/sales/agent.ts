@@ -194,6 +194,15 @@ export async function analyzeInvoice(input: {
     const extraction = parseExtraction(extracted.response.text());
 
     if (extraction.isInvoice && OWN_SELLER_PATTERN.test(extraction.invoice.seller ?? "")) {
+      // Flagged clearly (not just left to the AI's own notes) so it stands
+      // out in amber on /admin/warranty and in the leads export, per Amit
+      // (31 Dec 2026): Warrio must highlight this case, not handle it quietly.
+      const flaggedNote = [
+        "ALREADY HAS A PLAN: customer uploaded their own existing Warrantys.co extended warranty invoice/certificate (not a new device purchase invoice) — no new plan was recommended.",
+        extraction.aiNotes,
+      ]
+        .filter(Boolean)
+        .join(" ");
       const analysis: SalesAnalysis = {
         is_invoice: true,
         invoice: extraction.invoice,
@@ -205,7 +214,7 @@ export async function analyzeInvoice(input: {
         recommended_plan: null,
         plan_price_inr: null,
         plan_options: [],
-        notes_for_team: extraction.aiNotes,
+        notes_for_team: flaggedNote,
         reply: OWN_INVOICE_REPLY,
       };
       return { success: true, agent: "sales", message: OWN_INVOICE_REPLY, analysis };
