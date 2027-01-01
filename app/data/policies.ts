@@ -23,7 +23,7 @@ The coverage starts immediately after the manufacturer’s warranty expires. Aft
 No, the EW Plan must be purchased within 270 days of the device’s purchase and cannot be renewed once it expires. However, you can opt for an Out of Warranty (AMC) plan annually, which offers similar terms.
 9. What is the process for a service request?
 You can raise a service request 24/7 via the We Care App, email, or through our website. The service request process is outlined in the booklet's inside back cover.
-Our team will allocate the service request to an authorized provider, who will attend to it within 72 hours and resolve it within 15 days under normal conditions, or within 30 days in exceptional cases. You can track the request via the app, website, or by calling us at 8875192691. For large appliances, services are provided onsite, while portable devices can be picked up from your home or taken to an authorized service center. All services are cashless with no additional charges for visits or parts replacement. You will need to sign a service report upon completion.
+Our team will allocate the service request to an authorized provider, who will attend to it within 72 hours and resolve it within 15 days under normal conditions, or within 30 days in exceptional cases (for example, if a part has to be ordered — the technician will tell you if this applies). You can track the request via the app, website, or by calling us at 8875192691. For large appliances, a technician visits your home first; pickup and drop-off for small/portable devices is always free. If a large appliance needs to be taken to an authorized service center for repair, pickup and drop-off transport charges may apply. All repair labor and parts remain cashless with no additional charges. You will need to sign a service report upon completion.
 10. What if my device is not repaired within 30 days?
 If your device cannot be repaired, we will provide an equivalent replacement or a full refund of the purchase value without any depreciation deduction. Once a replacement is provided, our obligations under the EW Plan will be considered fulfilled.
 11. What is meant by unlimited repairs?
@@ -46,7 +46,7 @@ You can still receive services at your new location within the same city, state,
 18. Who will service my device, and how can I trust them?
 We work with reputable and authorized service providers. Our qualified Service Experts, who are background-checked and well-trained, will handle your service needs either at your home or an authorized service center.
 19. Will I have to pay anything to technicians or Warrantys.co?
-No, there are no additional or hidden charges. All services are covered under the EW Plan.
+Repair labor and parts are always cashless with no hidden charges. Pickup and drop-off for small/portable devices is also free. The only exception is large appliances that need to be taken to a service center for repair — pickup and drop-off transport for those may carry a charge, which the technician will confirm before collecting the device.
 20. What are the exclusions under Warrantys.co EW Plan?
 Exclusions include:
 Issues not covered by the manufacturer’s warranty.
