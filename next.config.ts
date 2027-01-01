@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Year the site was built, inlined into server and browser code alike so
+  // the footer year can hydrate without a mismatch (see CurrentYear.tsx).
+  env: { BUILD_YEAR: String(new Date().getFullYear()) },
   // The Amazon buyer message prints the claim link as "warrantys.co/amazon- claim"
   // (Amazon inserts a space after the hyphen), so customers land on mistyped
   // variants. Send all of them to the real page instead of a 404.

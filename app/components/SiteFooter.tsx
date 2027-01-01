@@ -3,6 +3,8 @@ import type { ReactElement, SVGProps } from "react";
 
 import { contact } from "@/app/data/contact";
 
+import CurrentYear from "./CurrentYear";
+
 import { BrandLogo } from "./SiteHeader";
 
 // Simple brand glyphs so the footer shows recognizable social icons instead
@@ -174,7 +176,7 @@ export default function SiteFooter() {
 
           <div className="mt-4 flex flex-col gap-2 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
             <div>
-              © {new Date().getFullYear()} {contact.brand} · {contact.company}
+              © <CurrentYear /> {contact.brand} · {contact.company}
               {contact.gstin ? ` · GSTIN: ${contact.gstin}` : ""}
             </div>
             <div>Powered by Warrio AI</div>
